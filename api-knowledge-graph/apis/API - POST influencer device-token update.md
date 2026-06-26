@@ -1,3 +1,33 @@
+---
+type: api
+method: "POST"
+path: "/influencer/device-token/update"
+state: "active-mixed"
+domain: "influencer"
+provider_status: "both"
+migration_status: "mapped"
+cleanup_status: "not-a-cleanup-candidate"
+usage_status: "used"
+confidence: "confirmed"
+repos:
+  - "tagby-app-2.0"
+  - "tagby-backend"
+  - "tagby-api-2.0"
+providers:
+  - "tagby-backend"
+  - "tagby-api-2.0"
+used_by:
+  - "tagby-app-2.0"
+tags:
+  - "api"
+  - "state/active-mixed"
+  - "domain/influencer"
+  - "repo/tagby-app-2-0"
+  - "repo/tagby-backend"
+  - "repo/tagby-api-2-0"
+generated_by: "api_graph_harness"
+generated_at: "2026-06-26T02:53:36Z"
+---
 # [API] POST /influencer/device-token/update
 
 ## Summary

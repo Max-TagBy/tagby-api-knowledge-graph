@@ -1,3 +1,30 @@
+---
+type: api
+method: "GET"
+path: "/campaign/filter/inf"
+state: "active-backend"
+domain: "campaign"
+provider_status: "backend-only"
+migration_status: "migrated"
+cleanup_status: "not-a-cleanup-candidate"
+usage_status: "used"
+confidence: "confirmed"
+repos:
+  - "tagby-app-2.0"
+  - "tagby-backend"
+providers:
+  - "tagby-backend"
+used_by:
+  - "tagby-app-2.0"
+tags:
+  - "api"
+  - "state/active-backend"
+  - "domain/campaign"
+  - "repo/tagby-app-2-0"
+  - "repo/tagby-backend"
+generated_by: "api_graph_harness"
+generated_at: "2026-06-26T02:53:36Z"
+---
 # [API] GET /campaign/filter/inf
 
 ## Summary

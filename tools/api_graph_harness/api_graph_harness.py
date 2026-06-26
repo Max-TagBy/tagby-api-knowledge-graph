@@ -1210,7 +1210,8 @@ def render_compact_node(
 ) -> str:
     human_notes = human_notes or default_human_notes(generated_at)
     title = f"# [API] {api_endpoint_label(node)}"
-    return f"""{title}
+    return f"""{render_api_frontmatter(node, generated_at)}
+{title}
 
 ## Summary
 <!-- AUTO:SUMMARY_START -->
@@ -1249,6 +1250,53 @@ def render_compact_node(
 
 {human_notes}
 """
+
+
+def yaml_string(value: str) -> str:
+    return json.dumps(value, ensure_ascii=False)
+
+
+def yaml_list(values: list[str]) -> list[str]:
+    return [f"  - {yaml_string(value)}" for value in values]
+
+
+def yaml_list_field(name: str, values: list[str]) -> list[str]:
+    if not values:
+        return [f"{name}: []"]
+    return [f"{name}:", *yaml_list(values)]
+
+
+def render_api_frontmatter(node: ApiNode, generated_at: str) -> str:
+    repos = repos_for_node(node)
+    providers = provider_systems_label(node).split(", ") if provider_systems_label(node) != "not discovered" else []
+    used_by = used_by_systems_label(node).split(", ") if used_by_systems_label(node) != "not discovered" else []
+    tags = [
+        "api",
+        f"state/{api_current_state(node)}",
+        f"domain/{api_domain(node)}",
+    ]
+    tags.extend(f"repo/{repo.replace('.', '-')}" for repo in repos)
+    lines = [
+        "---",
+        "type: api",
+        f"method: {yaml_string(node.http_method)}",
+        f"path: {yaml_string(node.path)}",
+        f"state: {yaml_string(api_current_state(node))}",
+        f"domain: {yaml_string(api_domain(node))}",
+        f"provider_status: {yaml_string(node.provider_status)}",
+        f"migration_status: {yaml_string(node.migration_status)}",
+        f"cleanup_status: {yaml_string(cleanup_status_for_node(node))}",
+        f"usage_status: {yaml_string(node.usage_status)}",
+        f"confidence: {yaml_string(node.confidence)}",
+        *yaml_list_field("repos", repos),
+        *yaml_list_field("providers", providers),
+        *yaml_list_field("used_by", used_by),
+        *yaml_list_field("tags", tags),
+        f"generated_by: {yaml_string('api_graph_harness')}",
+        f"generated_at: {yaml_string(generated_at)}",
+        "---",
+    ]
+    return "\n".join(lines)
 
 
 def render_graph_links(node: ApiNode, docs_root: Path = API_DOCS_ROOT) -> str:
@@ -1899,6 +1947,13 @@ def write_compact_hubs(nodes: list[ApiNode], docs_root: Path, generated_at: str)
 def render_repo_hub(repo: str, generated_at: str) -> str:
     return "\n".join(
         [
+            "---",
+            "type: repo",
+            f"repo: {yaml_string(repo)}",
+            *yaml_list_field("tags", ["repo", f"repo/{repo.replace('.', '-')}"]),
+            f"generated_by: {yaml_string('api_graph_harness')}",
+            f"generated_at: {yaml_string(generated_at)}",
+            "---",
             f"# [REPO] {repo}",
             "",
             "Generated connector node for Obsidian Graph view.",
@@ -1914,6 +1969,13 @@ def render_repo_hub(repo: str, generated_at: str) -> str:
 def render_domain_hub(domain: str, generated_at: str) -> str:
     return "\n".join(
         [
+            "---",
+            "type: domain",
+            f"domain: {yaml_string(domain)}",
+            *yaml_list_field("tags", ["domain", f"domain/{domain}"]),
+            f"generated_by: {yaml_string('api_graph_harness')}",
+            f"generated_at: {yaml_string(generated_at)}",
+            "---",
             f"# [DOMAIN] {domain}",
             "",
             "Generated connector node for Obsidian Graph view.",

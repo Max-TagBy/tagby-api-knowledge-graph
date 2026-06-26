@@ -44,6 +44,15 @@ Recommended compact graph filter:
 path:apis OR path:repos OR path:domains
 ```
 
+## Operating Guides
+
+- [Obsidian setup - Korean](docs/obsidian-setup.ko.md)
+- [Obsidian setup - English](docs/obsidian-setup.en.md)
+- [Agent workflow - Korean](docs/agent-workflow.ko.md)
+- [Agent workflow - English](docs/agent-workflow.en.md)
+- [Plugin policy](docs/plugin-policy.md)
+- [Harness commands](docs/harness-commands.md)
+
 ## Adding Repositories
 
 Add new repository paths to `api_graph_config.json`, then extend the harness scanner so the new repo emits the same endpoint-centered facts:

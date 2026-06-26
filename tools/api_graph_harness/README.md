@@ -59,6 +59,8 @@ Use `--reports-only` before expanding graph nodes. This updates review tables wi
 
 Use `--node-mode compact` for the first useful graph expansion. It writes only API nodes under `api-knowledge-graph/apis` and puts app usage, backend provider, legacy provider, and side-effect checks into the API document itself. Full mode is still available when detailed `used-by` and `provided-by` graph nodes are needed later.
 
+Compact mode API/repo/domain nodes include generated frontmatter for Obsidian Properties, Bases, Dataview, and Graph color groups. Use the harness to update these fields; do not edit generated metadata by hand unless the harness is being fixed.
+
 Compact mode also writes lightweight Graph connector nodes:
 
 - `api-knowledge-graph/repos/*`

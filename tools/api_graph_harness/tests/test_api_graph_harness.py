@@ -186,6 +186,13 @@ old
                 written,
             )
             self.assertIn("## Summary", content)
+            self.assertTrue(content.startswith("---\ntype: api\n"))
+            self.assertIn('path: "/campaign/summary/inf"', content)
+            self.assertIn('state: "active-backend"', content)
+            self.assertIn('domain: "campaign"', content)
+            self.assertIn('cleanup_status: "not-a-cleanup-candidate"', content)
+            self.assertIn('  - "tagby-app-2.0"', content)
+            self.assertIn('  - "tagby-backend"', content)
             self.assertIn("## Graph Links", content)
             self.assertIn("## App Usage", content)
             self.assertIn("## Server Provider", content)
@@ -202,6 +209,8 @@ old
             self.assertTrue((Path(tmp) / "repos" / "tagby-app-2.0.md").exists())
             self.assertTrue((Path(tmp) / "repos" / "tagby-backend.md").exists())
             self.assertTrue((Path(tmp) / "domains" / "campaign.md").exists())
+            self.assertIn("type: repo", (Path(tmp) / "repos" / "tagby-backend.md").read_text(encoding="utf-8"))
+            self.assertIn("type: domain", (Path(tmp) / "domains" / "campaign.md").read_text(encoding="utf-8"))
 
     def test_required_node_paths_can_use_compact_mode(self):
         node = harness.ApiNode(

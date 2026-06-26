@@ -1,3 +1,30 @@
+---
+type: api
+method: "GET"
+path: "/posting-confirm/v2/inf/manage"
+state: "declared-but-unused"
+domain: "posting-confirm"
+provider_status: "legacy-only"
+migration_status: "not-started"
+cleanup_status: "cleanup-review"
+usage_status: "declared-only"
+confidence: "confirmed"
+repos:
+  - "tagby-app-2.0"
+  - "tagby-api-2.0"
+providers:
+  - "tagby-api-2.0"
+used_by:
+  - "tagby-app-2.0"
+tags:
+  - "api"
+  - "state/declared-but-unused"
+  - "domain/posting-confirm"
+  - "repo/tagby-app-2-0"
+  - "repo/tagby-api-2-0"
+generated_by: "api_graph_harness"
+generated_at: "2026-06-26T02:53:36Z"
+---
 # [API] GET /posting-confirm/v2/inf/manage
 
 ## Summary

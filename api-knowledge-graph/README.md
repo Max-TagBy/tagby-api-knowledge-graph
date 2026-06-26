@@ -329,6 +329,25 @@ Cleanup review statuses:
 
 The harness updates only generated `AUTO` blocks. Human notes are not overwritten.
 
+API, repo, and domain nodes include generated frontmatter for Obsidian Properties, Bases, Dataview, and Graph color groups.
+
+API frontmatter includes:
+
+- `type`
+- `method`
+- `path`
+- `state`
+- `domain`
+- `provider_status`
+- `migration_status`
+- `cleanup_status`
+- `usage_status`
+- `confidence`
+- `repos`
+- `providers`
+- `used_by`
+- `tags`
+
 Key generated sections:
 
 - `AUTO:SUMMARY`

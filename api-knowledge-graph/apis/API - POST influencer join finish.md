@@ -1,3 +1,30 @@
+---
+type: api
+method: "POST"
+path: "/influencer/join/finish"
+state: "active-legacy"
+domain: "influencer"
+provider_status: "legacy-only"
+migration_status: "not-started"
+cleanup_status: "not-a-cleanup-candidate"
+usage_status: "used"
+confidence: "confirmed"
+repos:
+  - "tagby-app-2.0"
+  - "tagby-api-2.0"
+providers:
+  - "tagby-api-2.0"
+used_by:
+  - "tagby-app-2.0"
+tags:
+  - "api"
+  - "state/active-legacy"
+  - "domain/influencer"
+  - "repo/tagby-app-2-0"
+  - "repo/tagby-api-2-0"
+generated_by: "api_graph_harness"
+generated_at: "2026-06-26T02:53:36Z"
+---
 # [API] POST /influencer/join/finish
 
 ## Summary

@@ -1,3 +1,27 @@
+---
+type: api
+method: "POST"
+path: "/delivery-destination/{pk}"
+state: "used"
+domain: "delivery-destination"
+provider_status: "app-only"
+migration_status: "missing-provider"
+cleanup_status: "not-a-cleanup-candidate"
+usage_status: "used"
+confidence: "likely"
+repos:
+  - "tagby-app-2.0"
+providers: []
+used_by:
+  - "tagby-app-2.0"
+tags:
+  - "api"
+  - "state/used"
+  - "domain/delivery-destination"
+  - "repo/tagby-app-2-0"
+generated_by: "api_graph_harness"
+generated_at: "2026-06-26T02:53:36Z"
+---
 # [API] POST /delivery-destination/{pk}
 
 ## Summary
