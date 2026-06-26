@@ -1,0 +1,13 @@
+{
+  "workspace_root": "../tagby",
+  "docs_root": "api-knowledge-graph",
+  "repos": {
+    "tagby-app-2.0": "../tagby/tagby-app-2.0",
+    "tagby-api-2.0": "../tagby/tagby-api-2.0",
+    "tagby-backend": "../tagby/tagby-backend"
+  },
+  "future_repos": {
+    "tagby-admin": "Set this path when the scanner supports admin API usage/provider facts.",
+    "tagby-frontend": "Set this path when the scanner supports frontend API usage/provider facts."
+  }
+}

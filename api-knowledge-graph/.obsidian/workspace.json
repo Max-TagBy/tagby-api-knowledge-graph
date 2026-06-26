@@ -1,0 +1,218 @@
+{
+  "main": {
+    "id": "c68dbe9825fa0b1e",
+    "type": "split",
+    "children": [
+      {
+        "id": "3ba72883095e82ba",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d7bbe64f547be817",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "그래프 뷰"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "e0fe843b35c0cbc2",
+    "type": "split",
+    "children": [
+      {
+        "id": "1adb1720b6a87004",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "95e86870133d833b",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "파일 탐색기"
+            }
+          },
+          {
+            "id": "e8e88b0c9d4a0231",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "검색"
+            }
+          },
+          {
+            "id": "6f523c76d75dcfa0",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "북마크"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "6a84420fb4b79523",
+    "type": "split",
+    "children": [
+      {
+        "id": "ce6d06917d6f1352",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e62d6449e548bd6e",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "백링크"
+            }
+          },
+          {
+            "id": "b4877ff87e7c279d",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "나가는 링크"
+            }
+          },
+          {
+            "id": "ca134e499d76170a",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "태그"
+            }
+          },
+          {
+            "id": "3f371195007676ce",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "모든 속성"
+            }
+          },
+          {
+            "id": "bc28c2e194861915",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "개요"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:빠른 전환기 열기": false,
+      "graph:그래프 뷰 열기": false,
+      "canvas:새 캔버스 만들기": false,
+      "daily-notes:오늘의 일일 노트 열기": false,
+      "templates:템플릿 삽입": false,
+      "command-palette:명령어 팔레트 열기": false,
+      "bases:새 베이스 생성하기": false
+    }
+  },
+  "active": "d7bbe64f547be817",
+  "lastOpenFiles": [
+    "repos/tagby-backend.md",
+    "apis/API - GET influencer me.md",
+    "README.md",
+    "used-by/tagby-app-2.0/USED BY - tagby-app-2.0 - Pre Posting Youtube Submit.md",
+    "apis/API - GET campaign inf joined-list.md",
+    "apis/API - POST campaign-apply v2 simple-purchase.md",
+    "provided-by/tagby-backend/PROVIDED BY - tagby-backend - Mission List Handler.md",
+    "domains/interest.md",
+    "domains/app-home-widget.md",
+    "domains/campaign.md",
+    "apis/API - GET async chat-room inf list.md",
+    "apis/API - GET app-widget recommend-campaign-list.md",
+    "apis/API - GET app-intro-widget dashboard.md",
+    "repos/tagby-api-2.0.md",
+    "domains/campaign-apply.md",
+    "apis/API - GET async chat-room {room_idx} messages inf.md",
+    "apis/API - GET alert unread-count inf.md",
+    "apis/API - GET app-home-widget dashboard.md",
+    "apis/API - POST auth inf oauth add.md",
+    "domains/sns.md",
+    "domains/product_list.md",
+    "domains/pre-posting.md",
+    "domains/posting-confirm.md",
+    "domains/point.md",
+    "domains/payment.md",
+    "domains/offerwall.md",
+    "domains",
+    "repos",
+    "reports/review",
+    "reports/active",
+    "provided-by/tagby-backend",
+    "provided-by/tagby-api-2.0",
+    "provided-by",
+    "used-by/tagby-app-2.0",
+    "used-by",
+    "api-knowledge-graph/app-usage"
+  ]
+}
