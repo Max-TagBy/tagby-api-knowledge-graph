@@ -1,30 +1,3 @@
----
-type: api
-method: "PUT"
-path: "/influencer/profile_update"
-state: "active-legacy"
-domain: "influencer"
-provider_status: "legacy-only"
-migration_status: "not-started"
-cleanup_status: "not-a-cleanup-candidate"
-usage_status: "used"
-confidence: "confirmed"
-repos:
-  - "tagby-app-2.0"
-  - "tagby-api-2.0"
-providers:
-  - "tagby-api-2.0"
-used_by:
-  - "tagby-app-2.0"
-tags:
-  - "api"
-  - "state/active-legacy"
-  - "domain/influencer"
-  - "repo/tagby-app-2-0"
-  - "repo/tagby-api-2-0"
-generated_by: "api_graph_harness"
-generated_at: "2026-06-26T02:53:36Z"
----
 # [API] PUT /influencer/profile_update
 
 ## Summary
@@ -40,6 +13,7 @@ generated_at: "2026-06-26T02:53:36Z"
 | Provider status | `legacy-only` |
 | Migration status | `not-started` |
 | Cleanup status | `not-a-cleanup-candidate` |
+| Client removal review | `unknown_entrypoint` |
 | Confidence | `confirmed` |
 <!-- AUTO:SUMMARY_END -->
 
@@ -47,15 +21,15 @@ generated_at: "2026-06-26T02:53:36Z"
 <!-- AUTO:GRAPH_LINKS_START -->
 ### Edges
 - [[domains/influencer|domain: influencer]]
-- [[repos/tagby-app-2.0|tagby-app-2.0]]
 - [[repos/tagby-api-2.0|tagby-api-2.0]]
+- [[repos/tagby-app-2.0|tagby-app-2.0]]
 
 ### Details
 | Type | Node | Why |
 | --- | --- | --- |
 | `domain` | [[domains/influencer|domain: influencer]] | Endpoint first path segment |
-| `repo` | [[repos/tagby-app-2.0|tagby-app-2.0]] | API is used or provided by this repo |
 | `repo` | [[repos/tagby-api-2.0|tagby-api-2.0]] | API is used or provided by this repo |
+| `repo` | [[repos/tagby-app-2.0|tagby-app-2.0]] | API is used or provided by this repo |
 <!-- AUTO:GRAPH_LINKS_END -->
 
 ## App Usage
@@ -105,6 +79,9 @@ generated_at: "2026-06-26T02:53:36Z"
 ### Legacy impact
 - `tagby-api-2.0/tagby_api/views/influencer.py`
 
+### Other provider impact
+- not discovered
+
 ### Migration/alias signal
 - App flow appears migrated or aliased: `PUT /influencer/profile`.
 <!-- AUTO:CHANGE_IMPACT_END -->
@@ -116,22 +93,3 @@ generated_at: "2026-06-26T02:53:36Z"
 | `migration-counterpart` | [[apis/API - PUT influencer profile|PUT /influencer/profile]] | `migrated-via-app-wrapper` from static migration scan |
 | `same-app-flow` | [[apis/API - PUT influencer profile|PUT /influencer/profile]] | Same app repository method |
 <!-- AUTO:RELATED_APIS_END -->
-
-## Side Effect Watch
-<!-- AUTO:SIDE_EFFECT_WATCH_START -->
-- [ ] Response field or type changed?
-- [ ] App DTO/model parsing affected?
-- [ ] Empty/error/loading state affected?
-- [ ] Screen-specific behavior affected?
-- [ ] Same behavior exists in both `tagby-api-2.0` and `tagby-backend`?
-- [ ] Alias or renamed endpoint needs confirmation?
-- Provider status: `legacy-only`
-- Confidence: `confirmed`
-<!-- AUTO:SIDE_EFFECT_WATCH_END -->
-
-## Human Notes
-- Purpose: TODO
-- Policy: TODO
-- Migration decision: TODO
-- Delete decision: TODO
-- History: created by api_graph_harness at 2026-06-25T08:53:35Z

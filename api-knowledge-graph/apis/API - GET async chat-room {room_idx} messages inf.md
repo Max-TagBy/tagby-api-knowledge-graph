@@ -1,30 +1,3 @@
----
-type: api
-method: "GET"
-path: "/async/chat-room/{room_idx}/messages/inf/"
-state: "active-backend"
-domain: "async"
-provider_status: "backend-only"
-migration_status: "migrated"
-cleanup_status: "not-a-cleanup-candidate"
-usage_status: "used"
-confidence: "confirmed"
-repos:
-  - "tagby-app-2.0"
-  - "tagby-backend"
-providers:
-  - "tagby-backend"
-used_by:
-  - "tagby-app-2.0"
-tags:
-  - "api"
-  - "state/active-backend"
-  - "domain/async"
-  - "repo/tagby-app-2-0"
-  - "repo/tagby-backend"
-generated_by: "api_graph_harness"
-generated_at: "2026-06-26T02:53:36Z"
----
 # [API] GET /async/chat-room/{room_idx}/messages/inf/
 
 ## Summary
@@ -34,12 +7,13 @@ generated_at: "2026-06-26T02:53:36Z"
 | Name | Async Chat Room {Room Idx} Messages Inf |
 | Method | `GET` |
 | Path | `/async/chat-room/{room_idx}/messages/inf/` |
-| Current state | `active-backend` |
+| Current state | `active-provider` |
 | Used by | `tagby-app-2.0` |
-| Provided by | `tagby-backend` |
-| Provider status | `backend-only` |
-| Migration status | `migrated` |
+| Provided by | `tagby-async-2.0, tagby-backend` |
+| Provider status | `multi-provider` |
+| Migration status | `mapped` |
 | Cleanup status | `not-a-cleanup-candidate` |
+| Client removal review | `mixed_needs_removal_review` |
 | Confidence | `confirmed` |
 <!-- AUTO:SUMMARY_END -->
 
@@ -48,6 +22,7 @@ generated_at: "2026-06-26T02:53:36Z"
 ### Edges
 - [[domains/async|domain: async]]
 - [[repos/tagby-app-2.0|tagby-app-2.0]]
+- [[repos/tagby-async-2.0|tagby-async-2.0]]
 - [[repos/tagby-backend|tagby-backend]]
 
 ### Details
@@ -55,6 +30,7 @@ generated_at: "2026-06-26T02:53:36Z"
 | --- | --- | --- |
 | `domain` | [[domains/async|domain: async]] | Endpoint first path segment |
 | `repo` | [[repos/tagby-app-2.0|tagby-app-2.0]] | API is used or provided by this repo |
+| `repo` | [[repos/tagby-async-2.0|tagby-async-2.0]] | API is used or provided by this repo |
 | `repo` | [[repos/tagby-backend|tagby-backend]] | API is used or provided by this repo |
 <!-- AUTO:GRAPH_LINKS_END -->
 
@@ -80,16 +56,18 @@ generated_at: "2026-06-26T02:53:36Z"
   - `tagby-app-2.0/lib/features/main_tab/market/screen/nicepay_webview/nicepay_webview_bloc.dart`
   - `tagby-app-2.0/lib/features/main_tab/my_page/campaign_activity/applied_campaigns_screen.dart`
 - Screen/UI candidate(s):
-  - `tagby-app-2.0/lib/features/launch/login/login_screen.dart#LoginScreen [route-audit: actual]`
-  - `tagby-app-2.0/lib/features/launch/sign_up/screen/check_account_screen.dart#CheckAccountScreen [route-audit: actual]`
-  - `tagby-app-2.0/lib/features/launch/sign_up/screen/input_social_service_screen.dart#InputSocialServiceScreen [route-audit: actual]`
-  - `tagby-app-2.0/lib/features/main_tab/market/screen/nicepay_webview/nicepay_webview_screen.dart#NicePayWebViewScreen [route-audit: actual]`
-  - `tagby-app-2.0/lib/features/main_tab/my_page/campaign_activity/applied_campaigns_screen.dart#AppliedCampaignsChildScreen [route-audit: actual]`
-  - `tagby-app-2.0/lib/features/main_tab/my_page/campaign_activity/participation/mission/pre_post/campaign_pre_post_screen.dart#CampaignPrePostScreen [route-audit: actual]`
-  - `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/interest_settings_screen.dart#InterestSettingsScreen [route-audit: actual]`
-  - `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/region_settings_screen.dart#RegionSettingsScreen [route-audit: actual]`
-  - `tagby-app-2.0/lib/features/main_tab/my_page/widgets/instagram_biz_id_sheet.dart#InstagramBizIdSheet [route-audit: actual]`
-  - `tagby-app-2.0/lib/features/webview/tagby_inapp_webview.dart#TagbyWebViewScreen [route-audit: actual]`
+  - `tagby-app-2.0/lib/features/launch/login/login_screen.dart#LoginScreen [route-audit: app_live_entrypoint]`
+  - `tagby-app-2.0/lib/features/launch/sign_up/screen/check_account_screen.dart#CheckAccountScreen [route-audit: app_live_entrypoint]`
+  - `tagby-app-2.0/lib/features/launch/sign_up/screen/input_social_service_screen.dart#InputSocialServiceScreen [route-audit: app_live_entrypoint]`
+  - `tagby-app-2.0/lib/features/main_tab/main_tab_screen.dart#MainTabScreen [route-audit: app_live_entrypoint]`
+  - `tagby-app-2.0/lib/features/main_tab/market/screen/nicepay_webview/nicepay_webview_screen.dart#NicePayWebViewScreen [route-audit: app_live_entrypoint]`
+  - `tagby-app-2.0/lib/features/main_tab/my_page/campaign_activity/applied_campaigns_screen.dart#AppliedCampaignsChildScreen [route-audit: app_live_entrypoint]`
+  - `tagby-app-2.0/lib/features/main_tab/my_page/campaign_activity/applied_campaigns_screen.dart#AppliedCampaignsScreen [route-audit: app_dead_screen_candidate]`
+  - `tagby-app-2.0/lib/features/main_tab/my_page/campaign_activity/participation/mission/pre_post/campaign_pre_post_screen.dart#CampaignPrePostScreen [route-audit: app_live_entrypoint]`
+  - `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/interest_settings_screen.dart#InterestSettingsScreen [route-audit: app_live_entrypoint]`
+  - `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/region_settings_screen.dart#RegionSettingsScreen [route-audit: app_live_entrypoint]`
+  - `tagby-app-2.0/lib/features/main_tab/my_page/legacy_my_page_screen.dart#LegacyMyPageScreen [route-audit: app_dead_screen_candidate]`
+  - `tagby-app-2.0/lib/features/main_tab/my_page/widgets/instagram_biz_id_sheet.dart#InstagramBizIdSheet [route-audit: app_live_entrypoint]`
 - Usage status: `used`
 <!-- AUTO:APP_USAGE_END -->
 
@@ -103,24 +81,32 @@ generated_at: "2026-06-26T02:53:36Z"
 
 ### tagby-api-2.0
 - not discovered
+
+### tagby-async-2.0
+- Route: `GET /chat-room/message/list/inf`
+  - Handler: `get_chat_message_list_for_inf`
+  - Source: `tagby-async-2.0/src/endpoint/chat/chat.py`
+  - Confidence: `confirmed`
 <!-- AUTO:SERVER_PROVIDER_END -->
 
 ## Change Impact
 <!-- AUTO:CHANGE_IMPACT_START -->
-- Current state: `active-backend`
+- Current state: `active-provider`
 - Cleanup candidate: `none`
 
 ### App screen impact
-- `tagby-app-2.0/lib/features/launch/login/login_screen.dart#LoginScreen [route-audit: actual]`
-- `tagby-app-2.0/lib/features/launch/sign_up/screen/check_account_screen.dart#CheckAccountScreen [route-audit: actual]`
-- `tagby-app-2.0/lib/features/launch/sign_up/screen/input_social_service_screen.dart#InputSocialServiceScreen [route-audit: actual]`
-- `tagby-app-2.0/lib/features/main_tab/market/screen/nicepay_webview/nicepay_webview_screen.dart#NicePayWebViewScreen [route-audit: actual]`
-- `tagby-app-2.0/lib/features/main_tab/my_page/campaign_activity/applied_campaigns_screen.dart#AppliedCampaignsChildScreen [route-audit: actual]`
-- `tagby-app-2.0/lib/features/main_tab/my_page/campaign_activity/participation/mission/pre_post/campaign_pre_post_screen.dart#CampaignPrePostScreen [route-audit: actual]`
-- `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/interest_settings_screen.dart#InterestSettingsScreen [route-audit: actual]`
-- `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/region_settings_screen.dart#RegionSettingsScreen [route-audit: actual]`
-- `tagby-app-2.0/lib/features/main_tab/my_page/widgets/instagram_biz_id_sheet.dart#InstagramBizIdSheet [route-audit: actual]`
-- `tagby-app-2.0/lib/features/webview/tagby_inapp_webview.dart#TagbyWebViewScreen [route-audit: actual]`
+- `tagby-app-2.0/lib/features/launch/login/login_screen.dart#LoginScreen [route-audit: app_live_entrypoint]`
+- `tagby-app-2.0/lib/features/launch/sign_up/screen/check_account_screen.dart#CheckAccountScreen [route-audit: app_live_entrypoint]`
+- `tagby-app-2.0/lib/features/launch/sign_up/screen/input_social_service_screen.dart#InputSocialServiceScreen [route-audit: app_live_entrypoint]`
+- `tagby-app-2.0/lib/features/main_tab/main_tab_screen.dart#MainTabScreen [route-audit: app_live_entrypoint]`
+- `tagby-app-2.0/lib/features/main_tab/market/screen/nicepay_webview/nicepay_webview_screen.dart#NicePayWebViewScreen [route-audit: app_live_entrypoint]`
+- `tagby-app-2.0/lib/features/main_tab/my_page/campaign_activity/applied_campaigns_screen.dart#AppliedCampaignsChildScreen [route-audit: app_live_entrypoint]`
+- `tagby-app-2.0/lib/features/main_tab/my_page/campaign_activity/applied_campaigns_screen.dart#AppliedCampaignsScreen [route-audit: app_dead_screen_candidate]`
+- `tagby-app-2.0/lib/features/main_tab/my_page/campaign_activity/participation/mission/pre_post/campaign_pre_post_screen.dart#CampaignPrePostScreen [route-audit: app_live_entrypoint]`
+- `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/interest_settings_screen.dart#InterestSettingsScreen [route-audit: app_live_entrypoint]`
+- `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/region_settings_screen.dart#RegionSettingsScreen [route-audit: app_live_entrypoint]`
+- `tagby-app-2.0/lib/features/main_tab/my_page/legacy_my_page_screen.dart#LegacyMyPageScreen [route-audit: app_dead_screen_candidate]`
+- `tagby-app-2.0/lib/features/main_tab/my_page/widgets/instagram_biz_id_sheet.dart#InstagramBizIdSheet [route-audit: app_live_entrypoint]`
 
 ### App logic impact
 - `tagby-app-2.0/lib/data/repository/remote/impl/chatting_repository.dart#request`
@@ -142,6 +128,9 @@ generated_at: "2026-06-26T02:53:36Z"
 ### Legacy impact
 - not discovered
 
+### Other provider impact
+- `tagby-async-2.0/src/endpoint/chat/chat.py`
+
 ### Migration/alias signal
 - Backend provider exists; no exact legacy provider was matched.
 <!-- AUTO:CHANGE_IMPACT_END -->
@@ -152,22 +141,3 @@ generated_at: "2026-06-26T02:53:36Z"
 | --- | --- | --- |
 | `provider-alias` | [[apis/API - GET chat-room message list inf|GET /chat-room/message/list/inf]] | App endpoint maps to a different provider/API path |
 <!-- AUTO:RELATED_APIS_END -->
-
-## Side Effect Watch
-<!-- AUTO:SIDE_EFFECT_WATCH_START -->
-- [ ] Response field or type changed?
-- [ ] App DTO/model parsing affected?
-- [ ] Empty/error/loading state affected?
-- [ ] Screen-specific behavior affected?
-- [ ] Same behavior exists in both `tagby-api-2.0` and `tagby-backend`?
-- [ ] Alias or renamed endpoint needs confirmation?
-- Provider status: `backend-only`
-- Confidence: `confirmed`
-<!-- AUTO:SIDE_EFFECT_WATCH_END -->
-
-## Human Notes
-- Purpose: TODO
-- Policy: TODO
-- Migration decision: TODO
-- Delete decision: TODO
-- History: created by api_graph_harness at 2026-06-25T08:53:35Z

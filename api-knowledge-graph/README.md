@@ -3,6 +3,7 @@
 This Obsidian graph links API contracts across:
 
 - `tagby-app-2.0`
+- `tagby-admin-front`
 - `tagby-api-2.0`
 - `tagby-backend`
 
@@ -62,6 +63,7 @@ Recommended Graph View:
 - `provided-by/tagby-api-2.0`: legacy Django/DRF provider nodes
 - `provided-by/tagby-backend`: FastAPI provider nodes
 - `used-by/tagby-app-2.0`: current mobile app API usage nodes
+- `used-by/tagby-admin-front`: admin web API usage nodes
 - `reports`: migration, cleanup, and deprecated review reports
 
 Future frontend clients should be added under `used-by/<repo-name>`.
@@ -94,6 +96,32 @@ python3 tools/api_graph_harness/api_graph_harness.py preflight --api /campaign/m
 
 If the node is missing, the harness searches the three projects and returns the discovered candidate. Human approval is required before writing the node.
 
+## Admin Front Dead Route Review
+
+For `tagby-admin-front`, route reachability is audited separately from API provider discovery:
+
+```bash
+python3 tools/admin_route_audit/admin_route_audit.py report
+python3 tools/api_graph_harness/api_graph_harness.py write --scope active --node-mode compact --approved-by <name>
+```
+
+The route audit writes:
+
+- `reports/admin-front-route-reachability.md`
+- `reports/admin-front-route-reachability.json`
+
+The API graph then reads the JSON and writes:
+
+- `reports/active/admin-front-route-api-review.md`
+
+Use `Route status = url_only_candidate_dead` to review APIs used by admin routes that are only reachable by direct URL entry. Use `APIs Only Seen In Dead Admin Routes` for the stricter deletion-review candidate list. Static analysis never proves deletion safety by itself; confirm owners and external usage before deleting API clients, routes, or providers.
+
+## Tagby Frontend Scan
+
+`tagby-frontend` is included in active API usage discovery. The scanner reads `apps/**` and `packages/api/src/**` and links literal API paths from common clients including `fastApi`, `authFastApi`, `fastAsyncAPI`, `syncAPI`, `asyncAPI`, `tagbyAPI`, `axios`, and package service calls such as `this.api.get(...)`.
+
+The scan adds `tagby-frontend` backlinks to API nodes and writes `repos/tagby-frontend.md`. It does not yet classify per-app route reachability for the monorepo; frontend API rows without an entrypoint audit remain conservative in deletion review.
+
 ## Recommended Scopes
 
 - `target`: initial Mission/Campaign graph set
@@ -119,6 +147,7 @@ Compact mode keeps the graph simple: API nodes are the primary nodes, and each A
 Compact mode also creates lightweight connector nodes:
 
 - `repos/tagby-app-2.0`: APIs used by the app
+- `repos/tagby-admin-front`: APIs used by the admin web
 - `repos/tagby-backend`: APIs provided by the backend
 - `repos/tagby-api-2.0`: APIs provided by the legacy API
 - `domains/<name>`: APIs grouped by first endpoint path segment
@@ -203,7 +232,6 @@ API -> related API, if migration/alias/same-flow evidence exists
 4. `Server Provider`에서 `tagby-backend`, `tagby-api-2.0` 구현 위치를 봅니다.
 5. `Change Impact`에서 변경 영향 파일을 확인합니다.
 6. `Related APIs`에서 같이 봐야 할 API를 확인합니다.
-7. `Side Effect Watch`를 변경 전 체크리스트로 사용합니다.
 
 마이그레이션/삭제 작업은 아래 report에서 시작합니다.
 
@@ -294,7 +322,6 @@ Normal development review order:
 4. Use `Server Provider` to find `tagby-backend` and `tagby-api-2.0` implementation locations.
 5. Use `Change Impact` to review affected files.
 6. Use `Related APIs` to inspect API counterparts, aliases, or same-flow APIs.
-7. Use `Side Effect Watch` as the pre-change checklist.
 
 Migration and cleanup work starts from reports:
 
@@ -328,25 +355,6 @@ Cleanup review statuses:
 ## Generated Content
 
 The harness updates only generated `AUTO` blocks. Human notes are not overwritten.
-
-API, repo, and domain nodes include generated frontmatter for Obsidian Properties, Bases, Dataview, and Graph color groups.
-
-API frontmatter includes:
-
-- `type`
-- `method`
-- `path`
-- `state`
-- `domain`
-- `provider_status`
-- `migration_status`
-- `cleanup_status`
-- `usage_status`
-- `confidence`
-- `repos`
-- `providers`
-- `used_by`
-- `tags`
 
 Key generated sections:
 

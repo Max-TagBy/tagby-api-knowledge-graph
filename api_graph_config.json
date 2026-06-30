@@ -4,10 +4,10 @@
   "repos": {
     "tagby-app-2.0": "../tagby/tagby-app-2.0",
     "tagby-api-2.0": "../tagby/tagby-api-2.0",
-    "tagby-backend": "../tagby/tagby-backend"
-  },
-  "future_repos": {
-    "tagby-admin": "Set this path when the scanner supports admin API usage/provider facts.",
-    "tagby-frontend": "Set this path when the scanner supports frontend API usage/provider facts."
+    "tagby-backend": "../tagby/tagby-backend",
+    "tagby-admin-front": "../tagby/tagby-admin-front",
+    "tagby-frontend": "../tagby/tagby-frontend",
+    "tagby-commerce-2.0": "../tagby/tagby-commerce-2.0",
+    "tagby-async-2.0": "../tagby/tagby-async-2.0"
   }
 }

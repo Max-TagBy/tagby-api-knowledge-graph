@@ -14,11 +14,6 @@
 | Confidence | `weak` |
 <!-- AUTO:DETAILS_END -->
 
-## Human Notes
-- Role: TODO - agent draft needed
-- Screen confirmation: TODO
-- History: created by api_graph_harness at 2026-06-25T07:02:54Z
-
 ## Client/Repository Callers
 <!-- AUTO:REPOSITORY_CALLERS_START -->
 - not discovered

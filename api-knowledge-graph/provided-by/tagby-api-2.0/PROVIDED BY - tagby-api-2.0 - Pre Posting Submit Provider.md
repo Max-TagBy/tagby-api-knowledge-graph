@@ -11,8 +11,3 @@
 | Source | `tagby-api-2.0/tagby_api/views/campaign/campaign_manage.py` |
 | Confidence | `confirmed` |
 <!-- AUTO:DETAILS_END -->
-
-## Human Notes
-- Role: TODO - agent draft needed
-- Migration notes: TODO
-- History: created by api_graph_harness at 2026-06-25T07:02:54Z

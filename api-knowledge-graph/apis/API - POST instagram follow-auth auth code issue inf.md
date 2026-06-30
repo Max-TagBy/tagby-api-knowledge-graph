@@ -1,30 +1,3 @@
----
-type: api
-method: "POST"
-path: "/instagram/follow-auth/auth/code/issue/inf"
-state: "active-legacy"
-domain: "instagram"
-provider_status: "legacy-only"
-migration_status: "not-started"
-cleanup_status: "not-a-cleanup-candidate"
-usage_status: "used"
-confidence: "confirmed"
-repos:
-  - "tagby-app-2.0"
-  - "tagby-api-2.0"
-providers:
-  - "tagby-api-2.0"
-used_by:
-  - "tagby-app-2.0"
-tags:
-  - "api"
-  - "state/active-legacy"
-  - "domain/instagram"
-  - "repo/tagby-app-2-0"
-  - "repo/tagby-api-2-0"
-generated_by: "api_graph_harness"
-generated_at: "2026-06-26T02:53:36Z"
----
 # [API] POST /instagram/follow-auth/auth/code/issue/inf
 
 ## Summary
@@ -40,6 +13,7 @@ generated_at: "2026-06-26T02:53:36Z"
 | Provider status | `legacy-only` |
 | Migration status | `not-started` |
 | Cleanup status | `not-a-cleanup-candidate` |
+| Client removal review | `live_or_referenced` |
 | Confidence | `confirmed` |
 <!-- AUTO:SUMMARY_END -->
 
@@ -47,15 +21,15 @@ generated_at: "2026-06-26T02:53:36Z"
 <!-- AUTO:GRAPH_LINKS_START -->
 ### Edges
 - [[domains/instagram|domain: instagram]]
-- [[repos/tagby-app-2.0|tagby-app-2.0]]
 - [[repos/tagby-api-2.0|tagby-api-2.0]]
+- [[repos/tagby-app-2.0|tagby-app-2.0]]
 
 ### Details
 | Type | Node | Why |
 | --- | --- | --- |
 | `domain` | [[domains/instagram|domain: instagram]] | Endpoint first path segment |
-| `repo` | [[repos/tagby-app-2.0|tagby-app-2.0]] | API is used or provided by this repo |
 | `repo` | [[repos/tagby-api-2.0|tagby-api-2.0]] | API is used or provided by this repo |
+| `repo` | [[repos/tagby-app-2.0|tagby-app-2.0]] | API is used or provided by this repo |
 <!-- AUTO:GRAPH_LINKS_END -->
 
 ## App Usage
@@ -70,7 +44,7 @@ generated_at: "2026-06-26T02:53:36Z"
   - `tagby-app-2.0/lib/features/main_tab/home/home_bloc.dart`
   - `tagby-app-2.0/lib/features/main_tab/my_page/widgets/additional_service_widget.dart`
 - Screen/UI candidate(s):
-  - `tagby-app-2.0/lib/features/main_tab/home/home_screen.dart#HomeScreen [route-audit: actual]`
+  - `tagby-app-2.0/lib/features/main_tab/home/home_screen.dart#HomeScreen [route-audit: app_live_entrypoint]`
 - Usage status: `used`
 <!-- AUTO:APP_USAGE_END -->
 
@@ -92,7 +66,7 @@ generated_at: "2026-06-26T02:53:36Z"
 - Cleanup candidate: `none`
 
 ### App screen impact
-- `tagby-app-2.0/lib/features/main_tab/home/home_screen.dart#HomeScreen [route-audit: actual]`
+- `tagby-app-2.0/lib/features/main_tab/home/home_screen.dart#HomeScreen [route-audit: app_live_entrypoint]`
 
 ### App logic impact
 - `tagby-app-2.0/lib/data/repository/remote/impl/follow_auth_repository.dart#postFollowAuthCode`
@@ -105,6 +79,9 @@ generated_at: "2026-06-26T02:53:36Z"
 ### Legacy impact
 - `tagby-api-2.0/tagby_api/views/sns/instagram/follow_auth.py`
 
+### Other provider impact
+- not discovered
+
 ### Migration/alias signal
 - Legacy provider exists; no backend counterpart was matched.
 <!-- AUTO:CHANGE_IMPACT_END -->
@@ -113,22 +90,3 @@ generated_at: "2026-06-26T02:53:36Z"
 <!-- AUTO:RELATED_APIS_START -->
 - No active API relationship discovered.
 <!-- AUTO:RELATED_APIS_END -->
-
-## Side Effect Watch
-<!-- AUTO:SIDE_EFFECT_WATCH_START -->
-- [ ] Response field or type changed?
-- [ ] App DTO/model parsing affected?
-- [ ] Empty/error/loading state affected?
-- [ ] Screen-specific behavior affected?
-- [ ] Same behavior exists in both `tagby-api-2.0` and `tagby-backend`?
-- [ ] Alias or renamed endpoint needs confirmation?
-- Provider status: `legacy-only`
-- Confidence: `confirmed`
-<!-- AUTO:SIDE_EFFECT_WATCH_END -->
-
-## Human Notes
-- Purpose: TODO
-- Policy: TODO
-- Migration decision: TODO
-- Delete decision: TODO
-- History: created by api_graph_harness at 2026-06-25T08:53:35Z

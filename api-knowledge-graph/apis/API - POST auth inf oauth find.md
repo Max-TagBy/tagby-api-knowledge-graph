@@ -1,30 +1,3 @@
----
-type: api
-method: "POST"
-path: "/auth/inf/oauth/find"
-state: "active-backend"
-domain: "auth"
-provider_status: "backend-only"
-migration_status: "migrated"
-cleanup_status: "not-a-cleanup-candidate"
-usage_status: "used"
-confidence: "confirmed"
-repos:
-  - "tagby-app-2.0"
-  - "tagby-backend"
-providers:
-  - "tagby-backend"
-used_by:
-  - "tagby-app-2.0"
-tags:
-  - "api"
-  - "state/active-backend"
-  - "domain/auth"
-  - "repo/tagby-app-2-0"
-  - "repo/tagby-backend"
-generated_by: "api_graph_harness"
-generated_at: "2026-06-26T02:53:36Z"
----
 # [API] POST /auth/inf/oauth/find
 
 ## Summary
@@ -40,6 +13,7 @@ generated_at: "2026-06-26T02:53:36Z"
 | Provider status | `backend-only` |
 | Migration status | `migrated` |
 | Cleanup status | `not-a-cleanup-candidate` |
+| Client removal review | `live_or_referenced` |
 | Confidence | `confirmed` |
 <!-- AUTO:SUMMARY_END -->
 
@@ -69,7 +43,7 @@ generated_at: "2026-06-26T02:53:36Z"
 - Business logic caller(s):
   - `tagby-app-2.0/lib/features/launch/sign_up/screen/input_code_screen.dart`
 - Screen/UI candidate(s):
-  - `tagby-app-2.0/lib/features/launch/sign_up/screen/input_code_screen.dart#InputCodeScreen [route-audit: actual]`
+  - `tagby-app-2.0/lib/features/launch/sign_up/screen/input_code_screen.dart#InputCodeScreen [route-audit: app_live_entrypoint]`
 - Usage status: `used`
 <!-- AUTO:APP_USAGE_END -->
 
@@ -91,7 +65,7 @@ generated_at: "2026-06-26T02:53:36Z"
 - Cleanup candidate: `none`
 
 ### App screen impact
-- `tagby-app-2.0/lib/features/launch/sign_up/screen/input_code_screen.dart#InputCodeScreen [route-audit: actual]`
+- `tagby-app-2.0/lib/features/launch/sign_up/screen/input_code_screen.dart#InputCodeScreen [route-audit: app_live_entrypoint]`
 
 ### App logic impact
 - `tagby-app-2.0/lib/data/repository/remote/impl/sign_up_repository.dart#findAccount`
@@ -103,30 +77,20 @@ generated_at: "2026-06-26T02:53:36Z"
 ### Legacy impact
 - not discovered
 
+### Other provider impact
+- not discovered
+
 ### Migration/alias signal
-- Backend provider exists; no exact legacy provider was matched.
+- App flow appears migrated or aliased: `POST /influencer/add-login`.
+- App flow appears migrated or aliased: `POST /influencer/find/verify`.
 <!-- AUTO:CHANGE_IMPACT_END -->
 
 ## Related APIs
 <!-- AUTO:RELATED_APIS_START -->
-- No active API relationship discovered.
+| Relation | API | Why |
+| --- | --- | --- |
+| `migration-counterpart` | [[apis/API - POST influencer add-login|POST /influencer/add-login]] | `migrated-via-app-wrapper` from static migration scan |
+| `migration-counterpart` | [[apis/API - POST influencer find verify|POST /influencer/find/verify]] | `migrated-via-app-wrapper` from static migration scan |
+| `same-app-flow` | [[apis/API - POST influencer add-login|POST /influencer/add-login]] | Same app repository method |
+| `same-app-flow` | [[apis/API - POST influencer find verify|POST /influencer/find/verify]] | Same app repository method |
 <!-- AUTO:RELATED_APIS_END -->
-
-## Side Effect Watch
-<!-- AUTO:SIDE_EFFECT_WATCH_START -->
-- [ ] Response field or type changed?
-- [ ] App DTO/model parsing affected?
-- [ ] Empty/error/loading state affected?
-- [ ] Screen-specific behavior affected?
-- [ ] Same behavior exists in both `tagby-api-2.0` and `tagby-backend`?
-- [ ] Alias or renamed endpoint needs confirmation?
-- Provider status: `backend-only`
-- Confidence: `confirmed`
-<!-- AUTO:SIDE_EFFECT_WATCH_END -->
-
-## Human Notes
-- Purpose: TODO
-- Policy: TODO
-- Migration decision: TODO
-- Delete decision: TODO
-- History: created by api_graph_harness at 2026-06-25T08:53:35Z

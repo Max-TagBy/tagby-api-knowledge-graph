@@ -4,17 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "3ba72883095e82ba",
+        "id": "f54545df1af787e5",
         "type": "tabs",
         "children": [
           {
-            "id": "d7bbe64f547be817",
+            "id": "1e034ee2fd4b9517",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "그래프 뷰"
+              "type": "markdown",
+              "state": {
+                "file": "reports/all/tagby-api-provider-only-route-verification.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "tagby-api-provider-only-route-verification"
             }
           }
         ]
@@ -90,6 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "reports/all/tagby-api-provider-only-route-verification.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -99,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "백링크"
+              "title": "tagby-api-provider-only-route-verification 의 백링크"
             }
           },
           {
@@ -176,43 +181,44 @@
       "bases:새 베이스 생성하기": false
     }
   },
-  "active": "d7bbe64f547be817",
+  "active": "1e034ee2fd4b9517",
   "lastOpenFiles": [
-    "repos/tagby-backend.md",
-    "apis/API - GET influencer me.md",
-    "README.md",
-    "used-by/tagby-app-2.0/USED BY - tagby-app-2.0 - Pre Posting Youtube Submit.md",
-    "apis/API - GET campaign inf joined-list.md",
-    "apis/API - POST campaign-apply v2 simple-purchase.md",
-    "provided-by/tagby-backend/PROVIDED BY - tagby-backend - Mission List Handler.md",
-    "domains/interest.md",
-    "domains/app-home-widget.md",
-    "domains/campaign.md",
-    "apis/API - GET async chat-room inf list.md",
-    "apis/API - GET app-widget recommend-campaign-list.md",
-    "apis/API - GET app-intro-widget dashboard.md",
-    "repos/tagby-api-2.0.md",
-    "domains/campaign-apply.md",
-    "apis/API - GET async chat-room {room_idx} messages inf.md",
-    "apis/API - GET alert unread-count inf.md",
-    "apis/API - GET app-home-widget dashboard.md",
-    "apis/API - POST auth inf oauth add.md",
-    "domains/sns.md",
-    "domains/product_list.md",
-    "domains/pre-posting.md",
-    "domains/posting-confirm.md",
-    "domains/point.md",
-    "domains/payment.md",
-    "domains/offerwall.md",
+    "reports/all/tagby-api-provider-only-route-verification.md",
+    "reports/all/tagby-api-provider-only-route-verification.tmp.json",
+    "reports/all/tagby-api-provider-only-client-verification.md",
+    "reports/all/tagby-api-provider-only-review.md",
+    "reports/all/tagby-api-provider-only-client-verification.tmp.json",
+    "reports/review/app-provider-missing.md",
+    "reports/active/migration-review.md",
+    "reports/active/client-entrypoint-api-review.md",
+    "reports/active/tagby-api-only-review.md",
+    "reports/all/provider-inventory.md",
+    "reports/all/tagby-api-only-review.md",
+    "reports/all/deprecated-review.md",
+    "reports/all/migration-review.md",
+    "reports/all/cleanup-review.md",
+    "reports/all/app-provider-missing.md",
+    "reports/all/client-entrypoint-api-review.md",
+    "reports/all/admin-front-route-api-review.md",
+    "reports/all/active-api-review.md",
+    "reports/all",
+    "apis/API - GET commerce myshop info adm.md",
+    "apis/API - GET async link link detail inf.md",
+    "apis/API - GET async link landing stats total active-user.md",
+    "apis/API - GET async link landing stats recent click.md",
+    "domains/user.md",
+    "domains/cart.md",
+    "repos/tagby-commerce-2.0.md",
+    "repos/tagby-async-2.0.md",
+    "apis/API - GET v2 order list shp.md",
+    "apis/API - GET product abroad-info.md",
+    "reports/admin-front-route-reachability.json",
+    "무제.base",
+    "무제.canvas",
     "domains",
     "repos",
     "reports/review",
     "reports/active",
-    "provided-by/tagby-backend",
-    "provided-by/tagby-api-2.0",
-    "provided-by",
-    "used-by/tagby-app-2.0",
-    "used-by",
-    "api-knowledge-graph/app-usage"
+    "provided-by/tagby-backend"
   ]
 }

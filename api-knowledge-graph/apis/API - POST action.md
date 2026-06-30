@@ -1,30 +1,3 @@
----
-type: api
-method: "POST"
-path: "/action/"
-state: "active-legacy"
-domain: "action"
-provider_status: "legacy-only"
-migration_status: "not-started"
-cleanup_status: "not-a-cleanup-candidate"
-usage_status: "used"
-confidence: "confirmed"
-repos:
-  - "tagby-app-2.0"
-  - "tagby-api-2.0"
-providers:
-  - "tagby-api-2.0"
-used_by:
-  - "tagby-app-2.0"
-tags:
-  - "api"
-  - "state/active-legacy"
-  - "domain/action"
-  - "repo/tagby-app-2-0"
-  - "repo/tagby-api-2-0"
-generated_by: "api_graph_harness"
-generated_at: "2026-06-26T02:53:36Z"
----
 # [API] POST /action/
 
 ## Summary
@@ -35,11 +8,12 @@ generated_at: "2026-06-26T02:53:36Z"
 | Method | `POST` |
 | Path | `/action/` |
 | Current state | `active-legacy` |
-| Used by | `tagby-app-2.0` |
+| Used by | `tagby-app-2.0, tagby-frontend` |
 | Provided by | `tagby-api-2.0` |
 | Provider status | `legacy-only` |
 | Migration status | `not-started` |
 | Cleanup status | `not-a-cleanup-candidate` |
+| Client removal review | `unknown_entrypoint` |
 | Confidence | `confirmed` |
 <!-- AUTO:SUMMARY_END -->
 
@@ -47,15 +21,17 @@ generated_at: "2026-06-26T02:53:36Z"
 <!-- AUTO:GRAPH_LINKS_START -->
 ### Edges
 - [[domains/action|domain: action]]
-- [[repos/tagby-app-2.0|tagby-app-2.0]]
 - [[repos/tagby-api-2.0|tagby-api-2.0]]
+- [[repos/tagby-app-2.0|tagby-app-2.0]]
+- [[repos/tagby-frontend|tagby-frontend]]
 
 ### Details
 | Type | Node | Why |
 | --- | --- | --- |
 | `domain` | [[domains/action|domain: action]] | Endpoint first path segment |
-| `repo` | [[repos/tagby-app-2.0|tagby-app-2.0]] | API is used or provided by this repo |
 | `repo` | [[repos/tagby-api-2.0|tagby-api-2.0]] | API is used or provided by this repo |
+| `repo` | [[repos/tagby-app-2.0|tagby-app-2.0]] | API is used or provided by this repo |
+| `repo` | [[repos/tagby-frontend|tagby-frontend]] | API is used or provided by this repo |
 <!-- AUTO:GRAPH_LINKS_END -->
 
 ## App Usage
@@ -70,7 +46,31 @@ generated_at: "2026-06-26T02:53:36Z"
   - `tagby-app-2.0/lib/features/main_tab/my_page/widgets/components/legacy_add_new_social_channel.dart`
   - `tagby-app-2.0/lib/features/main_tab/my_page/widgets/components/legacy_social_channel_card_square.dart`
 - Screen/UI candidate(s):
-  - `tagby-app-2.0/lib/features/main_tab/my_page/widgets/components/legacy_add_new_social_channel.dart#LegacyNaverModalSheet [route-audit: actual]`
+  - `tagby-app-2.0/lib/features/main_tab/my_page/widgets/components/legacy_add_new_social_channel.dart#LegacyNaverModalSheet [route-audit: app_live_entrypoint]`
+- Usage status: `used`
+
+### tagby-frontend
+- API client: `POST tagbyAPI.tagbyAPI`
+- API client file: `tagby-frontend/apps/link/apis/log/index.ts`
+- Repository method(s): `not discovered`
+- Repository caller(s):
+  - `tagby-frontend/apps/link/apis/log/index.ts`
+- Business logic caller(s):
+  - not discovered
+- Screen/UI candidate(s):
+  - `tagby-frontend/apps/link/apis/log/index.ts`
+- Usage status: `used`
+
+### tagby-frontend
+- API client: `POST syncAPI.post`
+- API client file: `tagby-frontend/apps/tagby/src/api/log/index.ts`
+- Repository method(s): `not discovered`
+- Repository caller(s):
+  - `tagby-frontend/apps/tagby/src/api/log/index.ts`
+- Business logic caller(s):
+  - not discovered
+- Screen/UI candidate(s):
+  - `tagby-frontend/apps/tagby/src/api/log/index.ts`
 - Usage status: `used`
 <!-- AUTO:APP_USAGE_END -->
 
@@ -92,18 +92,25 @@ generated_at: "2026-06-26T02:53:36Z"
 - Cleanup candidate: `none`
 
 ### App screen impact
-- `tagby-app-2.0/lib/features/main_tab/my_page/widgets/components/legacy_add_new_social_channel.dart#LegacyNaverModalSheet [route-audit: actual]`
+- `tagby-app-2.0/lib/features/main_tab/my_page/widgets/components/legacy_add_new_social_channel.dart#LegacyNaverModalSheet [route-audit: app_live_entrypoint]`
+- `tagby-frontend/apps/link/apis/log/index.ts`
+- `tagby-frontend/apps/tagby/src/api/log/index.ts`
 
 ### App logic impact
 - `tagby-app-2.0/lib/data/repository/remote/impl/common_repository.dart#postActionLog`
 - `tagby-app-2.0/lib/features/main_tab/my_page/widgets/components/legacy_add_new_social_channel.dart`
 - `tagby-app-2.0/lib/features/main_tab/my_page/widgets/components/legacy_social_channel_card_square.dart`
+- `tagby-frontend/apps/link/apis/log/index.ts`
+- `tagby-frontend/apps/tagby/src/api/log/index.ts`
 
 ### Backend impact
 - not discovered
 
 ### Legacy impact
 - `tagby-api-2.0/tagby_api/config/urls.py`
+
+### Other provider impact
+- not discovered
 
 ### Migration/alias signal
 - Legacy provider exists; no backend counterpart was matched.
@@ -113,22 +120,3 @@ generated_at: "2026-06-26T02:53:36Z"
 <!-- AUTO:RELATED_APIS_START -->
 - No active API relationship discovered.
 <!-- AUTO:RELATED_APIS_END -->
-
-## Side Effect Watch
-<!-- AUTO:SIDE_EFFECT_WATCH_START -->
-- [ ] Response field or type changed?
-- [ ] App DTO/model parsing affected?
-- [ ] Empty/error/loading state affected?
-- [ ] Screen-specific behavior affected?
-- [ ] Same behavior exists in both `tagby-api-2.0` and `tagby-backend`?
-- [ ] Alias or renamed endpoint needs confirmation?
-- Provider status: `legacy-only`
-- Confidence: `confirmed`
-<!-- AUTO:SIDE_EFFECT_WATCH_END -->
-
-## Human Notes
-- Purpose: TODO
-- Policy: TODO
-- Migration decision: TODO
-- Delete decision: TODO
-- History: created by api_graph_harness at 2026-06-25T08:53:35Z

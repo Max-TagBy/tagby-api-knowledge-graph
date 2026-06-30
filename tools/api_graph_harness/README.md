@@ -3,6 +3,7 @@
 This harness builds an Obsidian API knowledge graph from code in:
 
 - `tagby-app-2.0`
+- `tagby-admin-front`
 - `tagby-api-2.0`
 - `tagby-backend`
 
@@ -21,6 +22,7 @@ Generated Obsidian nodes live under:
 - `api-knowledge-graph/repos`
 - `api-knowledge-graph/domains`
 - `api-knowledge-graph/used-by/tagby-app-2.0`
+- `api-knowledge-graph/used-by/tagby-admin-front`
 - `api-knowledge-graph/provided-by/tagby-api-2.0`
 - `api-knowledge-graph/provided-by/tagby-backend`
 - `api-knowledge-graph/reports`
@@ -58,8 +60,6 @@ Use `--reports-only` before expanding graph nodes. This updates review tables wi
 - `write --scope inventory`: writes only the provider inventory report
 
 Use `--node-mode compact` for the first useful graph expansion. It writes only API nodes under `api-knowledge-graph/apis` and puts app usage, backend provider, legacy provider, and side-effect checks into the API document itself. Full mode is still available when detailed `used-by` and `provided-by` graph nodes are needed later.
-
-Compact mode API/repo/domain nodes include generated frontmatter for Obsidian Properties, Bases, Dataview, and Graph color groups. Use the harness to update these fields; do not edit generated metadata by hand unless the harness is being fixed.
 
 Compact mode also writes lightweight Graph connector nodes:
 

@@ -1,0 +1,1906 @@
+{
+  "generated_at": "2026-06-29T08:20:14Z",
+  "admin_root": "/Users/hwangjeongho/Documents/tagby/tagby-admin-front",
+  "counts": {
+    "live_depth": 58,
+    "url_only_candidate_dead": 14,
+    "live_direct": 46
+  },
+  "routes": [
+    {
+      "name": "app-manage-alert-detail",
+      "path": "/app-manage/alert/detail/:idx",
+      "component": "@/views/app-widget/widget-re/detail/AlertView.vue",
+      "component_file": "src/views/app-widget/widget-re/detail/AlertView.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/widget-re/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/widget-re/list/View.vue"
+      ]
+    },
+    {
+      "name": "app-manage-banner-re-detail",
+      "path": "/app-manage/banner-re/detail/:idx",
+      "component": "@/views/app-widget/widget-re/detail/BannerView.vue",
+      "component_file": "src/views/app-widget/widget-re/detail/BannerView.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/widget-re/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/widget-re/list/View.vue"
+      ]
+    },
+    {
+      "name": "app-manage-compt-curation-detail",
+      "path": "/app-manage/compt-curation/detail/:idx",
+      "component": "@/views/app-widget/widget-re/detail/ComptCurationView.vue",
+      "component_file": "src/views/app-widget/widget-re/detail/ComptCurationView.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/widget-re/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/widget-re/list/View.vue"
+      ]
+    },
+    {
+      "name": "app-manage-fixed-campaign-detail",
+      "path": "/app-manage/fixed-campaign/detail/:idx",
+      "component": "@/views/app-widget/widget-re/detail/FixedCampaignView.vue",
+      "component_file": "src/views/app-widget/widget-re/detail/FixedCampaignView.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/widget-re/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/widget-re/list/View.vue"
+      ]
+    },
+    {
+      "name": "app-manage-landing-path-detail",
+      "path": "/app-manage/landing-path/detail/:idx",
+      "component": "@/views/app-widget/widget-re/detail/landing-path/View.vue",
+      "component_file": "src/views/app-widget/widget-re/detail/landing-path/View.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/widget-re/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/widget-re/list/View.vue"
+      ]
+    },
+    {
+      "name": "app-manage-promotion-modal-detail",
+      "path": "/app-manage/promotion-modal/detail/:idx",
+      "component": "@/views/app-widget/widget-re/detail/promotion-modal/View.vue",
+      "component_file": "src/views/app-widget/widget-re/detail/promotion-modal/View.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/widget-re/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/widget-re/list/View.vue"
+      ]
+    },
+    {
+      "name": "app-manage-recent-product-detail",
+      "path": "/app-manage/recent-product/detail/:idx",
+      "component": "@/views/app-widget/widget-re/detail/RecentProductView.vue",
+      "component_file": "src/views/app-widget/widget-re/detail/RecentProductView.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/widget-re/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/widget-re/list/View.vue"
+      ]
+    },
+    {
+      "name": "app-manage-recommend-campaign-detail",
+      "path": "/app-manage/recommend-campaign/detail/:idx",
+      "component": "@/views/app-widget/widget-re/detail/RecommendCampaignView.vue",
+      "component_file": "src/views/app-widget/widget-re/detail/RecommendCampaignView.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/widget-re/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/widget-re/list/View.vue"
+      ]
+    },
+    {
+      "name": "app-manage-widget-create",
+      "path": "/app-manage/widget/create",
+      "component": "@/views/app-widget/widget/create/View.vue",
+      "component_file": "src/views/app-widget/widget/create/View.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/widget/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/widget/list/View.vue"
+      ]
+    },
+    {
+      "name": "app-manage-widget-detail",
+      "path": "/app-manage/widget/detail/:idx",
+      "component": "@/views/app-widget/widget/detail/View.vue",
+      "component_file": "src/views/app-widget/widget/detail/View.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/widget/create/useCreate.js",
+        "static route ref: src/views/app-widget/widget/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/widget/create/useCreate.js",
+        "src/views/app-widget/widget/list/View.vue"
+      ]
+    },
+    {
+      "name": "app-widget-banner-create",
+      "path": "/app-widget/banner/create",
+      "component": "@/views/app-widget/banner/create/View.vue",
+      "component_file": "src/views/app-widget/banner/create/View.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/banner/create/viewModel.js",
+        "static route ref: src/views/app-widget/banner/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/banner/create/viewModel.js",
+        "src/views/app-widget/banner/list/View.vue"
+      ]
+    },
+    {
+      "name": "app-widget-banner-detail",
+      "path": "/app-widget/banner/detail/:idx",
+      "component": "@/views/app-widget/banner/detail/View.vue",
+      "component_file": "src/views/app-widget/banner/detail/View.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/banner/detail/viewModel.js",
+        "static route ref: src/views/app-widget/banner/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/banner/detail/viewModel.js",
+        "src/views/app-widget/banner/list/View.vue"
+      ]
+    },
+    {
+      "name": "app-widget-banner-list",
+      "path": "/app-widget/banner/list",
+      "component": "@/views/app-widget/banner/list/View.vue",
+      "component_file": "src/views/app-widget/banner/list/View.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/banner/create/viewModel.js",
+        "static route ref: src/views/app-widget/banner/detail/View.vue",
+        "static route ref: src/views/app-widget/item-group/detail/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/banner/create/viewModel.js",
+        "src/views/app-widget/banner/detail/View.vue",
+        "src/views/app-widget/item-group/detail/View.vue"
+      ]
+    },
+    {
+      "name": "app-widget-item-group-create",
+      "path": "/app-widget/item-group/create",
+      "component": "@/views/app-widget/item-group/create/View.vue",
+      "component_file": "src/views/app-widget/item-group/create/View.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/item-group/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/item-group/list/View.vue"
+      ]
+    },
+    {
+      "name": "app-widget-item-group-detail",
+      "path": "/app-widget/item-group/detail/:idx",
+      "component": "@/views/app-widget/item-group/detail/View.vue",
+      "component_file": "src/views/app-widget/item-group/detail/View.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/item-group/create/viewModel.js",
+        "static route ref: src/views/app-widget/item-group/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/item-group/create/viewModel.js",
+        "src/views/app-widget/item-group/list/View.vue"
+      ]
+    },
+    {
+      "name": "brand-sns-create",
+      "path": "/brand-sns/create",
+      "component": "@/views/brand-sns/create/View.vue",
+      "component_file": "src/views/brand-sns/create/View.vue",
+      "router_file": "src/router/tagby/misc.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/brand-sns/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/brand-sns/list/View.vue"
+      ]
+    },
+    {
+      "name": "brand-sns-detail",
+      "path": "/brand-sns/detail/:idx",
+      "component": "@/views/brand-sns/detail/View.vue",
+      "component_file": "src/views/brand-sns/detail/View.vue",
+      "router_file": "src/router/tagby/misc.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/brand-sns/create/viewModel.js",
+        "static route ref: src/views/brand-sns/list/View.vue",
+        "static route ref: src/views/campaign/compt/active-detail/blocks/BrandSns.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/brand-sns/create/viewModel.js",
+        "src/views/brand-sns/list/View.vue",
+        "src/views/campaign/compt/active-detail/blocks/BrandSns.vue"
+      ]
+    },
+    {
+      "name": "campaign-compt-active-detail",
+      "path": "/campaign/compt/active-detail/:idx",
+      "component": "@/views/campaign/compt/active-detail/View.vue",
+      "component_file": "src/views/campaign/compt/active-detail/View.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/components/ComptIdxColumn.vue",
+        "static route ref: src/views/app-widget/banner/list/View.vue",
+        "static route ref: src/views/app-widget/item-group/detail/components/ItemGroupTable.vue",
+        "static route ref: src/views/campaign/posting-ranking-log/detail/components/DefaultInfoCard.vue",
+        "static route ref: src/views/campaign/posting-ranking-log/list/View.vue",
+        "static route ref: src/views/campaign/posting-ranking-log/list/components/CampaignLink.vue",
+        "static route ref: src/views/campaign/screenshot-job/list/View.vue",
+        "static route ref: src/views/campaign/screenshot-log/detail/components/DefaultCard/Main.vue",
+        "static route ref: src/views/member/advertiser/detail/components/AdvertiserCampaignTable.vue",
+        "static route ref: src/views/member/advertiser/detail/components/ManageCautionSidebar.vue",
+        "static route ref: src/views/member/advertiser/detail/components/PaugTableCard.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/components/ComptIdxColumn.vue",
+        "src/views/app-widget/banner/list/View.vue",
+        "src/views/app-widget/item-group/detail/components/ItemGroupTable.vue",
+        "src/views/campaign/posting-ranking-log/detail/components/DefaultInfoCard.vue",
+        "src/views/campaign/posting-ranking-log/list/View.vue",
+        "src/views/campaign/posting-ranking-log/list/components/CampaignLink.vue",
+        "src/views/campaign/screenshot-job/list/View.vue",
+        "src/views/campaign/screenshot-log/detail/components/DefaultCard/Main.vue",
+        "src/views/member/advertiser/detail/components/AdvertiserCampaignTable.vue",
+        "src/views/member/advertiser/detail/components/ManageCautionSidebar.vue",
+        "src/views/member/advertiser/detail/components/PaugTableCard.vue"
+      ]
+    },
+    {
+      "name": "campaign-compt-hidden-create",
+      "path": "/campaign/compt/hidden-create/",
+      "component": "@/views/campaign/hidden/create/View.vue",
+      "component_file": "src/views/campaign/hidden/create/View.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/campaign/hidden/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/campaign/hidden/list/View.vue"
+      ]
+    },
+    {
+      "name": "campaign-compt-hidden-detail",
+      "path": "/campaign/compt/hidden-detail/:idx",
+      "component": "@/views/campaign/hidden/detail/View.vue",
+      "component_file": "src/views/campaign/hidden/detail/View.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/campaign/hidden/create/viewModel.js",
+        "static route ref: src/views/campaign/hidden/list/View.vue",
+        "static route ref: src/views/campaign/posting-ranking-log/detail/components/DefaultInfoCard.vue",
+        "static route ref: src/views/campaign/posting-ranking-log/list/components/CampaignLink.vue",
+        "static route ref: src/views/campaign/screenshot-job/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/campaign/hidden/create/viewModel.js",
+        "src/views/campaign/hidden/list/View.vue",
+        "src/views/campaign/posting-ranking-log/detail/components/DefaultInfoCard.vue",
+        "src/views/campaign/posting-ranking-log/list/components/CampaignLink.vue",
+        "src/views/campaign/screenshot-job/list/View.vue"
+      ]
+    },
+    {
+      "name": "campaign-expg-detail",
+      "path": "/campaign/expg/detail/:idx",
+      "component": "@/views/campaign/expg/detail/View.vue",
+      "component_file": "src/views/campaign/expg/detail/View.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/campaign/expg/list/View.vue",
+        "static route ref: src/views/member/advertiser/detail/components/AdvertiserCampaignTable.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/campaign/expg/list/View.vue",
+        "src/views/member/advertiser/detail/components/AdvertiserCampaignTable.vue"
+      ]
+    },
+    {
+      "name": "claim-view",
+      "path": "/campaign/claim/:idx",
+      "component": "@/views/campaign/ClaimView.vue",
+      "component_file": "src/views/campaign/ClaimView.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/campaign/ClaimList.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/campaign/ClaimList.vue"
+      ]
+    },
+    {
+      "name": "commerce-mystore-create",
+      "path": "/commerce/mystore/create",
+      "component": "@/views/commerce/MystoreCreateView.vue",
+      "component_file": "src/views/commerce/MystoreCreateView.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/commerce/MystoreListFilters.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/commerce/MystoreListFilters.vue"
+      ]
+    },
+    {
+      "name": "commerce-mystore-detail",
+      "path": "/commerce/mystore/detail/:idx",
+      "component": "@/views/commerce/mystore/detail/page.vue",
+      "component_file": "src/views/commerce/mystore/detail/page.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/commerce/MystoreList.vue",
+        "static route ref: src/views/commerce/product/detail/components/SellerTableCard.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/commerce/MystoreList.vue",
+        "src/views/commerce/product/detail/components/SellerTableCard.vue"
+      ]
+    },
+    {
+      "name": "commerce-mystore-view",
+      "path": "/commerce/mystore/:idx",
+      "component": "@/views/commerce/MystoreView.vue",
+      "component_file": "src/views/commerce/MystoreView.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/commerce/OrderView.vue",
+        "static route ref: src/views/commerce/ProductViewModel.js"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/commerce/OrderView.vue",
+        "src/views/commerce/ProductViewModel.js"
+      ]
+    },
+    {
+      "name": "commerce-order-group-detail",
+      "path": "/commerce/order-group/detail/:idx",
+      "component": "@/views/commerce/order-group/detail/page.vue",
+      "component_file": "src/views/commerce/order-group/detail/page.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/commerce/OrderList.vue",
+        "static route ref: src/views/commerce/order/list/View.vue",
+        "static route ref: src/views/template/list/v7/View.vue",
+        "static route ref: src/views/test/list/page.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/commerce/OrderList.vue",
+        "src/views/commerce/order/list/View.vue",
+        "src/views/template/list/v7/View.vue",
+        "src/views/test/list/page.vue"
+      ]
+    },
+    {
+      "name": "commerce-order-list",
+      "path": "/commerce/order/list",
+      "component": "@/views/commerce/OrderList.vue",
+      "component_file": "src/views/commerce/OrderList.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/commerce/OrderView.vue",
+        "static route ref: src/views/commerce/components/OrderListFilters.vue",
+        "static route ref: src/views/finance/receipt/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/commerce/OrderView.vue",
+        "src/views/commerce/components/OrderListFilters.vue",
+        "src/views/finance/receipt/list/View.vue"
+      ]
+    },
+    {
+      "name": "commerce-order-view",
+      "path": "/commerce/order/view/:idx",
+      "component": "@/views/commerce/OrderView.vue",
+      "component_file": "src/views/commerce/OrderView.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/commerce/OrderList.vue",
+        "static route ref: src/views/commerce/StoreAdjust.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/commerce/OrderList.vue",
+        "src/views/commerce/StoreAdjust.vue"
+      ]
+    },
+    {
+      "name": "commerce-product-create",
+      "path": "/commerce/product/create",
+      "component": "@/views/commerce/ProductCreateView.vue",
+      "component_file": "src/views/commerce/ProductCreateView.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/commerce/ProductListFilters.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/commerce/ProductListFilters.vue"
+      ]
+    },
+    {
+      "name": "commerce-product-detail",
+      "path": "/commerce/product/:idx",
+      "component": "@/views/commerce/product/detail/View.vue",
+      "component_file": "src/views/commerce/product/detail/View.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/app-widget/item-group/detail/components/ItemGroupTable.vue",
+        "static route ref: src/views/app-widget/widget/create/blocks/ContentInfo/RecentProduct.vue",
+        "static route ref: src/views/app-widget/widget/detail/blocks/ContentInfo/RecentProduct.vue",
+        "static route ref: src/views/commerce/MystoreView.vue",
+        "static route ref: src/views/commerce/OrderView.vue",
+        "static route ref: src/views/commerce/mystore/detail/components/ProductListCard.vue",
+        "static route ref: src/views/commerce/order-group/detail/components/OrderList/OrderCard.vue",
+        "static route ref: src/views/commerce/product/create/useCreateProduct.js",
+        "static route ref: src/views/commerce/product/list/View.vue",
+        "static route ref: src/views/commerce/product_update/others-detail/components/ProductInfoCard.vue",
+        "static route ref: src/views/commerce/product_update/update-detail/components/ProductInfoCard.vue",
+        "static route ref: src/views/commerce/shipping_policy/detail/components/ProductListCard.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/app-widget/item-group/detail/components/ItemGroupTable.vue",
+        "src/views/app-widget/widget/create/blocks/ContentInfo/RecentProduct.vue",
+        "src/views/app-widget/widget/detail/blocks/ContentInfo/RecentProduct.vue",
+        "src/views/commerce/MystoreView.vue",
+        "src/views/commerce/OrderView.vue",
+        "src/views/commerce/mystore/detail/components/ProductListCard.vue",
+        "src/views/commerce/order-group/detail/components/OrderList/OrderCard.vue",
+        "src/views/commerce/product/create/useCreateProduct.js",
+        "src/views/commerce/product/list/View.vue",
+        "src/views/commerce/product_update/others-detail/components/ProductInfoCard.vue",
+        "src/views/commerce/product_update/update-detail/components/ProductInfoCard.vue",
+        "src/views/commerce/shipping_policy/detail/components/ProductListCard.vue"
+      ]
+    },
+    {
+      "name": "commerce-product-re-create",
+      "path": "/commerce/product-re/create/",
+      "component": "@/views/commerce/product/create/View.vue",
+      "component_file": "src/views/commerce/product/create/View.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/commerce/product/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/commerce/product/list/View.vue"
+      ]
+    },
+    {
+      "name": "commerce-product-request-view",
+      "path": "/commerce/product/request/:idx",
+      "component": "@/views/commerce/ProductRequestView.vue",
+      "component_file": "src/views/commerce/ProductRequestView.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/commerce/ProductList.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/commerce/ProductList.vue"
+      ]
+    },
+    {
+      "name": "commerce-product-update-detail",
+      "path": "/commerce/product-update/update-detail/:idx",
+      "component": "@/views/commerce/product_update/update-detail/View.vue",
+      "component_file": "src/views/commerce/product_update/update-detail/View.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/commerce/product_update/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/commerce/product_update/list/View.vue"
+      ]
+    },
+    {
+      "name": "commerce-product-update-others-detail",
+      "path": "/commerce/product-update/others-detail/:idx",
+      "component": "@/views/commerce/product_update/others-detail/View.vue",
+      "component_file": "src/views/commerce/product_update/others-detail/View.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/commerce/product_update/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/commerce/product_update/list/View.vue"
+      ]
+    },
+    {
+      "name": "commerce-product-view",
+      "path": "/commerce/legacy/product/:idx",
+      "component": "@/views/commerce/ProductView.vue",
+      "component_file": "src/views/commerce/ProductView.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/commerce/ProductList.vue",
+        "static route ref: src/views/commerce/ProductRequestView.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/commerce/ProductList.vue",
+        "src/views/commerce/ProductRequestView.vue"
+      ]
+    },
+    {
+      "name": "commerce-shipping-policy-create",
+      "path": "/commerce/shipping-policy/create",
+      "component": "@/views/commerce/shipping_policy/create/page.vue",
+      "component_file": "src/views/commerce/shipping_policy/create/page.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/commerce/shipping_policy/list-v2/page.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/commerce/shipping_policy/list-v2/page.vue"
+      ]
+    },
+    {
+      "name": "commerce-shipping-policy-detail",
+      "path": "/commerce/shipping-policy/:idx",
+      "component": "@/views/commerce/shipping_policy/detail/page.vue",
+      "component_file": "src/views/commerce/shipping_policy/detail/page.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/commerce/shipping_policy/create/page.vue",
+        "static route ref: src/views/commerce/shipping_policy/list-v2/page.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/commerce/shipping_policy/create/page.vue",
+        "src/views/commerce/shipping_policy/list-v2/page.vue"
+      ]
+    },
+    {
+      "name": "member-adv-view",
+      "path": "/member/adv/view/:idx",
+      "component": "@/views/member/advertiser/detail/View.vue",
+      "component_file": "src/views/member/advertiser/detail/View.vue",
+      "router_file": "src/router/tagby/member.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/components/TagbyAdvColumn.vue",
+        "static route ref: src/views/brand-sns/list/View.vue",
+        "static route ref: src/views/campaign/compt/active-detail/blocks/AdvInfo.vue",
+        "static route ref: src/views/campaign/expg/detail/components/EtcCard/AdvCard.vue",
+        "static route ref: src/views/campaign/screenshot-job/list/View.vue",
+        "static route ref: src/views/campaign/screenshot-log/detail/components/DefaultCard/Main.vue",
+        "static route ref: src/views/commerce/components/product/ProductContainer.vue",
+        "static route ref: src/views/commerce/product/create/blocks/VendorInfo/Card.vue",
+        "static route ref: src/views/commerce/product/detail/components/VendorInfoCard.vue",
+        "static route ref: src/views/commerce/product_update/others-detail/components/VendorInfoCard.vue",
+        "static route ref: src/views/commerce/product_update/update-detail/components/VendorInfoCard.vue",
+        "static route ref: src/views/member/advertiser/list-v2/page.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/components/TagbyAdvColumn.vue",
+        "src/views/brand-sns/list/View.vue",
+        "src/views/campaign/compt/active-detail/blocks/AdvInfo.vue",
+        "src/views/campaign/expg/detail/components/EtcCard/AdvCard.vue",
+        "src/views/campaign/screenshot-job/list/View.vue",
+        "src/views/campaign/screenshot-log/detail/components/DefaultCard/Main.vue",
+        "src/views/commerce/components/product/ProductContainer.vue",
+        "src/views/commerce/product/create/blocks/VendorInfo/Card.vue",
+        "src/views/commerce/product/detail/components/VendorInfoCard.vue",
+        "src/views/commerce/product_update/others-detail/components/VendorInfoCard.vue",
+        "src/views/commerce/product_update/update-detail/components/VendorInfoCard.vue",
+        "src/views/member/advertiser/list-v2/page.vue",
+        "src/views/member/advertiser/list/page.vue",
+        "src/views/member/crema/detail/components/DetailCard.vue",
+        "src/views/message/message-group/NotificationList.vue",
+        "src/views/onboarding/detail/components/DetailCard.vue",
+        "src/views/pay/_lagacy/AdvPayList.vue",
+        "src/views/pay/list/View.vue",
+        "src/views/point/exchange/list/ExchangeListView.vue",
+        "src/views/template/list/v8/page.vue"
+      ]
+    },
+    {
+      "name": "member-crema-detail",
+      "path": "/member/crema/detail/:idx",
+      "component": "@/views/member/crema/detail/page.vue",
+      "component_file": "src/views/member/crema/detail/page.vue",
+      "router_file": "src/router/tagby/member.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/member/crema/list/page.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/member/crema/list/page.vue"
+      ]
+    },
+    {
+      "name": "member-inf-detail",
+      "path": "/member/inf/detail/:idx",
+      "component": "@/views/member/inf/detail/View.vue",
+      "component_file": "src/views/member/inf/detail/View.vue",
+      "router_file": "src/router/tagby/member.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/components/TagbyInfColumn.vue",
+        "static route ref: src/views/banner-adjust/View.vue",
+        "static route ref: src/views/campaign/compt/active-detail/components/InfLinkColumn.vue",
+        "static route ref: src/views/commerce/MystoreList.vue",
+        "static route ref: src/views/commerce/MystoreView.vue",
+        "static route ref: src/views/commerce/mystore/detail/components/DetailCard.vue",
+        "static route ref: src/views/commerce/product/detail/components/SellerTableCard.vue",
+        "static route ref: src/views/finance/receipt/list/View.vue",
+        "static route ref: src/views/member/AdminList.vue",
+        "static route ref: src/views/member/inf/list/View.vue",
+        "static route ref: src/views/member/sns/list/View.vue",
+        "static route ref: src/views/message/dm-result/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/components/TagbyInfColumn.vue",
+        "src/views/banner-adjust/View.vue",
+        "src/views/campaign/compt/active-detail/components/InfLinkColumn.vue",
+        "src/views/commerce/MystoreList.vue",
+        "src/views/commerce/MystoreView.vue",
+        "src/views/commerce/mystore/detail/components/DetailCard.vue",
+        "src/views/commerce/product/detail/components/SellerTableCard.vue",
+        "src/views/finance/receipt/list/View.vue",
+        "src/views/member/AdminList.vue",
+        "src/views/member/inf/list/View.vue",
+        "src/views/member/sns/list/View.vue",
+        "src/views/message/dm-result/list/View.vue",
+        "src/views/message/message-group/MessageGroupListTable.vue",
+        "src/views/message/message-group/NotificationList.vue",
+        "src/views/point/exchange/list/ExchangeListView.vue",
+        "src/views/point/point/list/View.vue",
+        "src/views/template/list/v6/View.vue"
+      ]
+    },
+    {
+      "name": "member-inf-recommend-create",
+      "path": "/member/inf-recommend/create/",
+      "component": "@/views/member/inf-recommend/detail/View.vue",
+      "component_file": "src/views/member/inf-recommend/detail/View.vue",
+      "router_file": "src/router/tagby/member.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/member/inf-recommend/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/member/inf-recommend/list/View.vue"
+      ]
+    },
+    {
+      "name": "member-inf-recommend-detail",
+      "path": "/member/inf-recommend/detail/:idx",
+      "component": "@/views/member/inf-recommend/detail/View.vue",
+      "component_file": "src/views/member/inf-recommend/detail/View.vue",
+      "router_file": "src/router/tagby/member.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/member/inf-recommend/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/member/inf-recommend/list/View.vue"
+      ]
+    },
+    {
+      "name": "message-app-push-create",
+      "path": "/message/app-push/create/",
+      "component": "@/views/message/app-push/detail/View.vue",
+      "component_file": "src/views/message/app-push/detail/View.vue",
+      "router_file": "src/router/tagby/message.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/message/app-push/list/View.vue",
+        "static route ref: src/views/message/dm-result/list/View.vue",
+        "static route ref: src/views/template/list/v3/View.vue",
+        "static route ref: src/views/template/list/v4/View.vue",
+        "static route ref: src/views/template/list/v5/View.vue",
+        "static route ref: src/views/template/list/v6/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/message/app-push/list/View.vue",
+        "src/views/message/dm-result/list/View.vue",
+        "src/views/template/list/v3/View.vue",
+        "src/views/template/list/v4/View.vue",
+        "src/views/template/list/v5/View.vue",
+        "src/views/template/list/v6/View.vue"
+      ]
+    },
+    {
+      "name": "message-app-push-detail",
+      "path": "/message/app-push/detail/:idx",
+      "component": "@/views/message/app-push/detail/View.vue",
+      "component_file": "src/views/message/app-push/detail/View.vue",
+      "router_file": "src/router/tagby/message.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/message/app-push/list/View.vue",
+        "static route ref: src/views/message/dm-result/list/View.vue",
+        "static route ref: src/views/template/detail/v3/useDetail.js",
+        "static route ref: src/views/template/detail/v4/useDetail.js",
+        "static route ref: src/views/template/list/v3/View.vue",
+        "static route ref: src/views/template/list/v4/View.vue",
+        "static route ref: src/views/template/list/v5/View.vue",
+        "static route ref: src/views/template/list/v6/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/message/app-push/list/View.vue",
+        "src/views/message/dm-result/list/View.vue",
+        "src/views/template/detail/v3/useDetail.js",
+        "src/views/template/detail/v4/useDetail.js",
+        "src/views/template/list/v3/View.vue",
+        "src/views/template/list/v4/View.vue",
+        "src/views/template/list/v5/View.vue",
+        "src/views/template/list/v6/View.vue"
+      ]
+    },
+    {
+      "name": "message-dm-group-create",
+      "path": "/message/dm-group/create/",
+      "component": "@/views/message/dm-group/detail-v2/page.vue",
+      "component_file": "src/views/message/dm-group/detail-v2/page.vue",
+      "router_file": "src/router/tagby/message.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/message/dm-group/list/page.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/message/dm-group/list/page.vue"
+      ]
+    },
+    {
+      "name": "message-dm-group-detail",
+      "path": "/message/dm-group/detail/:idx",
+      "component": "@/views/message/dm-group/detail-v2/page.vue",
+      "component_file": "src/views/message/dm-group/detail-v2/page.vue",
+      "router_file": "src/router/tagby/message.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/message/dm-group/list/page.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/message/dm-group/list/page.vue"
+      ]
+    },
+    {
+      "name": "message-group",
+      "path": "/message/message-group",
+      "component": "@/views/message/message-group/MessageGroupList.vue",
+      "component_file": "src/views/message/message-group/MessageGroupList.vue",
+      "router_file": "src/router/tagby/message.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/message/message-group/MessageGroupList.vue",
+        "static route ref: src/views/message/message-group/SmsSidebar.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/message/message-group/MessageGroupList.vue",
+        "src/views/message/message-group/SmsSidebar.vue"
+      ]
+    },
+    {
+      "name": "onboarding-detail",
+      "path": "/onboarding/detail/:idx",
+      "component": "@/views/onboarding/detail/page.vue",
+      "component_file": "src/views/onboarding/detail/page.vue",
+      "router_file": "src/router/tagby/onboarding.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/onboarding/list/page.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/onboarding/list/page.vue"
+      ]
+    },
+    {
+      "name": "posting-ranking-log-detail",
+      "path": "/campaign/posting-ranking-log/detail/:idx",
+      "component": "@/views/campaign/posting-ranking-log/detail/View.vue",
+      "component_file": "src/views/campaign/posting-ranking-log/detail/View.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/campaign/posting-ranking-log/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/campaign/posting-ranking-log/list/View.vue"
+      ]
+    },
+    {
+      "name": "posting-ranking-log-list",
+      "path": "/campaign/posting-ranking-log/list/",
+      "component": "@/views/campaign/posting-ranking-log/list/View.vue",
+      "component_file": "src/views/campaign/posting-ranking-log/list/View.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/campaign/posting-ranking-log/detail/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/campaign/posting-ranking-log/detail/View.vue"
+      ]
+    },
+    {
+      "name": "screenshot-job-detail",
+      "path": "/campaign/screenshot-job/detail/:idx",
+      "component": "@/views/campaign/screenshot-job/detail/View.vue",
+      "component_file": "src/views/campaign/screenshot-job/detail/View.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/campaign/compt/active-detail/blocks/ScreenshotJobList.vue",
+        "static route ref: src/views/campaign/hidden/detail/components/ScreenshotJobTableCard.vue",
+        "static route ref: src/views/campaign/posting-ranking-log/detail/components/DefaultInfoCard.vue",
+        "static route ref: src/views/campaign/posting-ranking-log/list/View.vue",
+        "static route ref: src/views/campaign/screenshot-job/list/View.vue",
+        "static route ref: src/views/campaign/screenshot-log/detail/components/DefaultCard/Main.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/campaign/compt/active-detail/blocks/ScreenshotJobList.vue",
+        "src/views/campaign/hidden/detail/components/ScreenshotJobTableCard.vue",
+        "src/views/campaign/posting-ranking-log/detail/components/DefaultInfoCard.vue",
+        "src/views/campaign/posting-ranking-log/list/View.vue",
+        "src/views/campaign/screenshot-job/list/View.vue",
+        "src/views/campaign/screenshot-log/detail/components/DefaultCard/Main.vue"
+      ]
+    },
+    {
+      "name": "screenshot-log-detail",
+      "path": "/campaign/screenshot-log/detail/:idx",
+      "component": "@/views/campaign/screenshot-log/detail/View.vue",
+      "component_file": "src/views/campaign/screenshot-log/detail/View.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/campaign/screenshot-log/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/campaign/screenshot-log/list/View.vue"
+      ]
+    },
+    {
+      "name": "update-content-create",
+      "path": "/update-content/create",
+      "component": "@/views/update-content/create/View.vue",
+      "component_file": "src/views/update-content/create/View.vue",
+      "router_file": "src/router/tagby/web.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/update-content/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/update-content/list/View.vue"
+      ]
+    },
+    {
+      "name": "update-content-detail",
+      "path": "/update-content/detail/:idx",
+      "component": "@/views/update-content/detail/View.vue",
+      "component_file": "src/views/update-content/detail/View.vue",
+      "router_file": "src/router/tagby/web.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/tracking-code/list/View.vue",
+        "static route ref: src/views/update-content/create/viewModel.js",
+        "static route ref: src/views/update-content/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/tracking-code/list/View.vue",
+        "src/views/update-content/create/viewModel.js",
+        "src/views/update-content/list/View.vue"
+      ]
+    },
+    {
+      "name": "update-content-re-create",
+      "path": "/web-manage/update-content-re/create/",
+      "component": "@/views/web-manage/update-content-re/detail/View.vue",
+      "component_file": "src/views/web-manage/update-content-re/detail/View.vue",
+      "router_file": "src/router/tagby/web.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/web-manage/update-content-re/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/web-manage/update-content-re/list/View.vue"
+      ]
+    },
+    {
+      "name": "update-content-re-detail",
+      "path": "/web-manage/update-content-re/detail/:idx",
+      "component": "@/views/web-manage/update-content-re/detail/View.vue",
+      "component_file": "src/views/web-manage/update-content-re/detail/View.vue",
+      "router_file": "src/router/tagby/web.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/web-manage/update-content-re/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/web-manage/update-content-re/list/View.vue"
+      ]
+    },
+    {
+      "name": "web-manage-notice-create",
+      "path": "/web-manage/notice/create/",
+      "component": "@/views/web-manage/notice/create/View.vue",
+      "component_file": "src/views/web-manage/notice/create/View.vue",
+      "router_file": "src/router/tagby/web.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/web-manage/notice/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/web-manage/notice/list/View.vue"
+      ]
+    },
+    {
+      "name": "web-manage-notice-detail",
+      "path": "/web-manage/notice/detail/:idx",
+      "component": "@/views/web-manage/notice/detail/View.vue",
+      "component_file": "src/views/web-manage/notice/detail/View.vue",
+      "router_file": "src/router/tagby/web.js",
+      "status": "live_depth",
+      "evidence": [
+        "static route ref: src/views/web-manage/notice/create/useCreate.js",
+        "static route ref: src/views/web-manage/notice/list/View.vue"
+      ],
+      "nav_present": false,
+      "static_ref_files": [
+        "src/views/web-manage/notice/create/useCreate.js",
+        "src/views/web-manage/notice/list/View.vue"
+      ]
+    },
+    {
+      "name": "app-manage-widget-re-list",
+      "path": "/app-manage/widget-re/list/",
+      "component": "@/views/app-widget/widget-re/list/View.vue",
+      "component_file": "src/views/app-widget/widget-re/list/View.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "banner-adjust",
+      "path": "/banner-adjust",
+      "component": "@/views/banner-adjust/View.vue",
+      "component_file": "src/views/banner-adjust/View.vue",
+      "router_file": "src/router/tagby/misc.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "brand-sns-list",
+      "path": "/brand-sns/list",
+      "component": "@/views/brand-sns/list/View.vue",
+      "component_file": "src/views/brand-sns/list/View.vue",
+      "router_file": "src/router/tagby/misc.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "campaign-compt-list",
+      "path": "/campaign/compt/list",
+      "component": "@/views/campaign/compt/list/View.vue",
+      "component_file": "src/views/campaign/compt/list/View.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/campaign/compt/active-detail/View.vue",
+        "src/views/campaign/hidden/detail/View.vue"
+      ]
+    },
+    {
+      "name": "campaign-hidden-list",
+      "path": "/campaign/hidden/list/",
+      "component": "@/views/campaign/hidden/list/View.vue",
+      "component_file": "src/views/campaign/hidden/list/View.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "campaign-suggestion-list",
+      "path": "/campaign/suggestion/list/",
+      "component": "@/views/campaign/suggestion/list/View.vue",
+      "component_file": "src/views/campaign/suggestion/list/View.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/member/advertiser/detail-v2/page.vue",
+        "src/views/member/advertiser/detail/components/AdvertiserInfoCard.vue"
+      ]
+    },
+    {
+      "name": "claim-list",
+      "path": "/campaign/claim/list",
+      "component": "@/views/campaign/ClaimList.vue",
+      "component_file": "src/views/campaign/ClaimList.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/campaign/ClaimList.vue"
+      ]
+    },
+    {
+      "name": "commerce-mystore-list",
+      "path": "/commerce/mystore/list",
+      "component": "@/views/commerce/MystoreList.vue",
+      "component_file": "src/views/commerce/MystoreList.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/commerce/MystoreCreateView.vue",
+        "src/views/commerce/mystore/detail/composables/useMystoreDetail.js"
+      ]
+    },
+    {
+      "name": "commerce-order-re-list",
+      "path": "/commerce/order-re/list",
+      "component": "@/views/commerce/order/list/View.vue",
+      "component_file": "src/views/commerce/order/list/View.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/commerce/order/list/components/Shortcut.vue",
+        "src/views/template/list/v7/components/Shortcut.vue",
+        "src/views/test/list/components/Shortcut.vue"
+      ]
+    },
+    {
+      "name": "commerce-product-list",
+      "path": "/commerce/product/list",
+      "component": "@/views/commerce/product/list/View.vue",
+      "component_file": "src/views/commerce/product/list/View.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/commerce/ProductCreateView.vue",
+        "src/views/commerce/ProductRequestView.vue",
+        "src/views/commerce/product/detail/View.vue",
+        "src/views/commerce/product_update/others-detail/View.vue",
+        "src/views/commerce/product_update/update-detail/View.vue"
+      ]
+    },
+    {
+      "name": "commerce-product-update-list",
+      "path": "/commerce/product-update/list",
+      "component": "@/views/commerce/product_update/list/View.vue",
+      "component_file": "src/views/commerce/product_update/list/View.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "commerce-shipping-policy-list",
+      "path": "/commerce/shipping-policy/list",
+      "component": "@/views/commerce/shipping_policy/list-v2/page.vue",
+      "component_file": "src/views/commerce/shipping_policy/list-v2/page.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/commerce/shipping_policy/create/page.vue",
+        "src/views/commerce/shipping_policy/detail/components/DetailCard.vue"
+      ]
+    },
+    {
+      "name": "commerce-store-adj-list",
+      "path": "/commerce/store-adj/list/",
+      "component": "@/views/commerce/store-adj/list/View.vue",
+      "component_file": "src/views/commerce/store-adj/list/View.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "dashboard",
+      "path": "/dashboard",
+      "component": "@/views/dashboard/View.vue",
+      "component_file": "src/views/dashboard/View.vue",
+      "router_file": "src/router/tagby/dashboard.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "expg-list",
+      "path": "/campaign/expg/list/",
+      "component": "@/views/campaign/expg/list/View.vue",
+      "component_file": "src/views/campaign/expg/list/View.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "finace-receipt-list",
+      "path": "/finace/receipt/list",
+      "component": "@/views/finance/receipt/list/View.vue",
+      "component_file": "src/views/finance/receipt/list/View.vue",
+      "router_file": "src/router/tagby/misc.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "finance-referral-reward-list",
+      "path": "/finance/referral-reward/list",
+      "component": "@/views/finance/referral-reward/list/page.vue",
+      "component_file": "src/views/finance/referral-reward/list/page.vue",
+      "router_file": "src/router/tagby/point.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "inf-adjust-exchange-list",
+      "path": "/point/inf-adjust-exchange/list",
+      "component": "@/views/point/inf_adjust/list-v2/page.vue",
+      "component_file": "src/views/point/inf_adjust/list-v2/page.vue",
+      "router_file": "src/router/tagby/point.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/point/inf_adjust/list/ViewModel.js"
+      ]
+    },
+    {
+      "name": "labeling-create",
+      "path": "/labeling/create",
+      "component": "@/views/labeling/detail/View.vue",
+      "component_file": "src/views/labeling/detail/View.vue",
+      "router_file": "src/router/tagby/misc.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "lead-list",
+      "path": "/lead/list/",
+      "component": "@/views/lead/list/View.vue",
+      "component_file": "src/views/lead/list/View.vue",
+      "router_file": "src/router/tagby/misc.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "member-adm-list",
+      "path": "/member/adm/list",
+      "component": "@/views/member/AdminList.vue",
+      "component_file": "src/views/member/AdminList.vue",
+      "router_file": "src/router/tagby/member.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "member-adv-list",
+      "path": "/member/adv/list",
+      "component": "@/views/member/advertiser/list-v2/page.vue",
+      "component_file": "src/views/member/advertiser/list-v2/page.vue",
+      "router_file": "src/router/tagby/member.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/member/advertiser/detail/View.vue"
+      ]
+    },
+    {
+      "name": "member-crema-list",
+      "path": "/member/crema/list",
+      "component": "@/views/member/crema/list/page.vue",
+      "component_file": "src/views/member/crema/list/page.vue",
+      "router_file": "src/router/tagby/member.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/member/crema/detail/composables/useCremaDetail.js"
+      ]
+    },
+    {
+      "name": "member-inf-list",
+      "path": "/member/inf/list",
+      "component": "@/views/member/inf/list/View.vue",
+      "component_file": "src/views/member/inf/list/View.vue",
+      "router_file": "src/router/tagby/member.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/brand-sns/detail/View.vue",
+        "src/views/update-content/detail/View.vue"
+      ]
+    },
+    {
+      "name": "member-inf-recommend-list",
+      "path": "/member/inf-recommend/list/",
+      "component": "@/views/member/inf-recommend/list/View.vue",
+      "component_file": "src/views/member/inf-recommend/list/View.vue",
+      "router_file": "src/router/tagby/member.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/member/inf-recommend/detail/useCreate.js"
+      ]
+    },
+    {
+      "name": "member-sns-list",
+      "path": "/member/sns/list",
+      "component": "@/views/member/sns/list/View.vue",
+      "component_file": "src/views/member/sns/list/View.vue",
+      "router_file": "src/router/tagby/member.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "message-app-push-list",
+      "path": "/message/app-push/list/",
+      "component": "@/views/message/app-push/list/View.vue",
+      "component_file": "src/views/message/app-push/list/View.vue",
+      "router_file": "src/router/tagby/message.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/message/app-push/detail/useDetail.js"
+      ]
+    },
+    {
+      "name": "message-dm-group-list",
+      "path": "/message/dm-group/list/",
+      "component": "@/views/message/dm-group/list/page.vue",
+      "component_file": "src/views/message/dm-group/list/page.vue",
+      "router_file": "src/router/tagby/message.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/message/dm-group/detail-v2/composables/useDmGroupDetail.js"
+      ]
+    },
+    {
+      "name": "message-notification-list",
+      "path": "/message/notification/list/",
+      "component": "@/views/message/notification/list/View.vue",
+      "component_file": "src/views/message/notification/list/View.vue",
+      "router_file": "src/router/tagby/message.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "message-sms-queue-list",
+      "path": "/message/sms-queue/list/",
+      "component": "@/views/message/sms-queue/list/View.vue",
+      "component_file": "src/views/message/sms-queue/list/View.vue",
+      "router_file": "src/router/tagby/message.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "message-sms-result-list",
+      "path": "/message/sms-result/list/",
+      "component": "@/views/message/sms-result/list/View.vue",
+      "component_file": "src/views/message/sms-result/list/View.vue",
+      "router_file": "src/router/tagby/message.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "offerwall-all",
+      "path": "/offerwall/all",
+      "component": "@/views/offerwall/all/page.vue",
+      "component_file": "src/views/offerwall/all/page.vue",
+      "router_file": "src/router/tagby/misc.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "offerwall-monthly",
+      "path": "/offerwall/monthly",
+      "component": "@/views/offerwall/monthly/page.vue",
+      "component_file": "src/views/offerwall/monthly/page.vue",
+      "router_file": "src/router/tagby/misc.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "onboarding-list",
+      "path": "/onboarding/list",
+      "component": "@/views/onboarding/list/page.vue",
+      "component_file": "src/views/onboarding/list/page.vue",
+      "router_file": "src/router/tagby/onboarding.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/onboarding/detail/composables/useOnboardingDetail.js"
+      ]
+    },
+    {
+      "name": "pay-list",
+      "path": "/pay/list",
+      "component": "@/views/pay/list/View.vue",
+      "component_file": "src/views/pay/list/View.vue",
+      "router_file": "src/router/tagby/point.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "point-exchange-list",
+      "path": "/point/exchange/list",
+      "component": "@/views/point/exchange/list/ExchangeListView.vue",
+      "component_file": "src/views/point/exchange/list/ExchangeListView.vue",
+      "router_file": "src/router/tagby/point.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "point-point-list",
+      "path": "/point/point/list",
+      "component": "@/views/point/point/list/View.vue",
+      "component_file": "src/views/point/point/list/View.vue",
+      "router_file": "src/router/tagby/point.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "s3-upload",
+      "path": "/web-manage/s3-upload",
+      "component": "@/views/web-manage/s3-upload/index.vue",
+      "component_file": "src/views/web-manage/s3-upload/index.vue",
+      "router_file": "src/router/tagby/web.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "screenshot-job-list",
+      "path": "/campaign/screenshot-job/list/",
+      "component": "@/views/campaign/screenshot-job/list/View.vue",
+      "component_file": "src/views/campaign/screenshot-job/list/View.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/campaign/screenshot-job/detail/View.vue"
+      ]
+    },
+    {
+      "name": "screenshot-log-list",
+      "path": "/campaign/screenshot-log/list/",
+      "component": "@/views/campaign/screenshot-log/list/View.vue",
+      "component_file": "src/views/campaign/screenshot-log/list/View.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/campaign/screenshot-job/detail/components/LogCard.vue"
+      ]
+    },
+    {
+      "name": "tagby-link-suggestion-list",
+      "path": "/tagby-link/suggestion/list/",
+      "component": "@/views/tagby-link/suggestion/list/View.vue",
+      "component_file": "src/views/tagby-link/suggestion/list/View.vue",
+      "router_file": "src/router/tagby/misc.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "text-replace",
+      "path": "/text-replace",
+      "component": "@/views/text-replace/page.vue",
+      "component_file": "src/views/text-replace/page.vue",
+      "router_file": "src/router/tagby/misc.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "tracking-code-list",
+      "path": "/tracking-code/list",
+      "component": "@/views/tracking-code/list/View.vue",
+      "component_file": "src/views/tracking-code/list/View.vue",
+      "router_file": "src/router/tagby/misc.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "update-content-list",
+      "path": "/update-content/list",
+      "component": "@/views/update-content/list/View.vue",
+      "component_file": "src/views/update-content/list/View.vue",
+      "router_file": "src/router/tagby/web.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/update-content/detail/viewModel.js"
+      ]
+    },
+    {
+      "name": "update-content-re-list",
+      "path": "/web-manage/update-content-re/list/",
+      "component": "@/views/web-manage/update-content-re/list/View.vue",
+      "component_file": "src/views/web-manage/update-content-re/list/View.vue",
+      "router_file": "src/router/tagby/web.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": [
+        "src/views/web-manage/update-content-re/detail/useContent.js"
+      ]
+    },
+    {
+      "name": "web-manage-notice-list",
+      "path": "/web-manage/notice/list/",
+      "component": "@/views/web-manage/notice/list/View.vue",
+      "component_file": "src/views/web-manage/notice/list/View.vue",
+      "router_file": "src/router/tagby/web.js",
+      "status": "live_direct",
+      "evidence": [
+        "navigation: src/navigation/vertical/tagby.js"
+      ],
+      "nav_present": true,
+      "static_ref_files": []
+    },
+    {
+      "name": "app-manage-widget-list",
+      "path": "/app-manage/widget/list",
+      "component": "@/views/app-widget/widget/list/View.vue",
+      "component_file": "src/views/app-widget/widget/list/View.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "url_only_candidate_dead",
+      "evidence": [
+        "no navigation entry or static route reference discovered"
+      ],
+      "nav_present": false,
+      "static_ref_files": []
+    },
+    {
+      "name": "app-widget-item-group-list",
+      "path": "/app-widget/item-group/list",
+      "component": "@/views/app-widget/item-group/list/View.vue",
+      "component_file": "src/views/app-widget/item-group/list/View.vue",
+      "router_file": "src/router/tagby/app.js",
+      "status": "url_only_candidate_dead",
+      "evidence": [
+        "no navigation entry or static route reference discovered"
+      ],
+      "nav_present": false,
+      "static_ref_files": []
+    },
+    {
+      "name": "campaign-recommend-test",
+      "path": "/campaign-recommend-test",
+      "component": "@/views/campaign-recommend-test/detail/View.vue",
+      "component_file": "src/views/campaign-recommend-test/detail/View.vue",
+      "router_file": "src/router/tagby/misc.js",
+      "status": "url_only_candidate_dead",
+      "evidence": [
+        "no navigation entry or static route reference discovered"
+      ],
+      "nav_present": false,
+      "static_ref_files": []
+    },
+    {
+      "name": "campaign-simple-recruit-detail",
+      "path": "/campaign/simple-recruit/detail/:idx",
+      "component": "@/views/campaign/simple-recruit/detail/View.vue",
+      "component_file": "src/views/campaign/simple-recruit/detail/View.vue",
+      "router_file": "src/router/tagby/campaign.js",
+      "status": "url_only_candidate_dead",
+      "evidence": [
+        "no navigation entry or static route reference discovered"
+      ],
+      "nav_present": false,
+      "static_ref_files": []
+    },
+    {
+      "name": "chatbot",
+      "path": "/chatbot",
+      "component": "@/views/chatbot/page.vue",
+      "component_file": "src/views/chatbot/page.vue",
+      "router_file": "src/router/tagby/misc.js",
+      "status": "url_only_candidate_dead",
+      "evidence": [
+        "no navigation entry or static route reference discovered"
+      ],
+      "nav_present": false,
+      "static_ref_files": []
+    },
+    {
+      "name": "commerce-legacy-product-list",
+      "path": "/commerce/legacy/product/list",
+      "component": "@/views/commerce/ProductList.vue",
+      "component_file": "src/views/commerce/ProductList.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "url_only_candidate_dead",
+      "evidence": [
+        "no navigation entry or static route reference discovered"
+      ],
+      "nav_present": false,
+      "static_ref_files": []
+    },
+    {
+      "name": "commerce-store-adjust",
+      "path": "/commerce/store/adjust",
+      "component": "@/views/commerce/StoreAdjust.vue",
+      "component_file": "src/views/commerce/StoreAdjust.vue",
+      "router_file": "src/router/tagby/commerce.js",
+      "status": "url_only_candidate_dead",
+      "evidence": [
+        "no navigation entry or static route reference discovered"
+      ],
+      "nav_present": false,
+      "static_ref_files": []
+    },
+    {
+      "name": "member-adv-detail",
+      "path": "/member/adv/detail/:idx",
+      "component": "@/views/member/advertiser/detail-v2/page.vue",
+      "component_file": "src/views/member/advertiser/detail-v2/page.vue",
+      "router_file": "src/router/tagby/member.js",
+      "status": "url_only_candidate_dead",
+      "evidence": [
+        "no navigation entry or static route reference discovered"
+      ],
+      "nav_present": false,
+      "static_ref_files": []
+    },
+    {
+      "name": "member-inf-type-list",
+      "path": "/member/inf-type/list/",
+      "component": "@/views/member/inf-type/list/View.vue",
+      "component_file": "src/views/member/inf-type/list/View.vue",
+      "router_file": "src/router/tagby/member.js",
+      "status": "url_only_candidate_dead",
+      "evidence": [
+        "no navigation entry or static route reference discovered"
+      ],
+      "nav_present": false,
+      "static_ref_files": []
+    },
+    {
+      "name": "message-group-list",
+      "path": "/message/message-group/list",
+      "component": "@/views/message/message-group/MessageGroupList.vue",
+      "component_file": "src/views/message/message-group/MessageGroupList.vue",
+      "router_file": "src/router/tagby/message.js",
+      "status": "url_only_candidate_dead",
+      "evidence": [
+        "no navigation entry or static route reference discovered"
+      ],
+      "nav_present": false,
+      "static_ref_files": []
+    },
+    {
+      "name": "notification-list",
+      "path": "/message/notification-list",
+      "component": "@/views/message/message-group/NotificationList.vue",
+      "component_file": "src/views/message/message-group/NotificationList.vue",
+      "router_file": "src/router/tagby/message.js",
+      "status": "url_only_candidate_dead",
+      "evidence": [
+        "no navigation entry or static route reference discovered"
+      ],
+      "nav_present": false,
+      "static_ref_files": []
+    },
+    {
+      "name": "sent-sms-list",
+      "path": "/message/sent-sms-list",
+      "component": "@/views/message/message-group/SentSMSList.vue",
+      "component_file": "src/views/message/message-group/SentSMSList.vue",
+      "router_file": "src/router/tagby/message.js",
+      "status": "url_only_candidate_dead",
+      "evidence": [
+        "no navigation entry or static route reference discovered"
+      ],
+      "nav_present": false,
+      "static_ref_files": []
+    },
+    {
+      "name": "template-list-v3",
+      "path": "/template/list/v3/",
+      "component": "@/views/template/list/v3/View.vue",
+      "component_file": "src/views/template/list/v3/View.vue",
+      "router_file": "src/router/tagby/web.js",
+      "status": "url_only_candidate_dead",
+      "evidence": [
+        "no navigation entry or static route reference discovered"
+      ],
+      "nav_present": false,
+      "static_ref_files": []
+    },
+    {
+      "name": "test-list",
+      "path": "/test/list",
+      "component": "@/views/test/list/page.vue",
+      "component_file": "src/views/test/list/page.vue",
+      "router_file": "src/router/tagby/misc.js",
+      "status": "url_only_candidate_dead",
+      "evidence": [
+        "no navigation entry or static route reference discovered"
+      ],
+      "nav_present": false,
+      "static_ref_files": []
+    }
+  ],
+  "orphan_nav_routes": [],
+  "dynamic_route_ref_files": [
+    "src/@core/layouts/components/AppBreadcrumb.vue",
+    "src/@core/layouts/components/app-navbar/components/Bookmarks.vue",
+    "src/@core/layouts/components/app-navbar/components/SearchBar.vue",
+    "src/components/TagbyLinkInput.vue",
+    "src/components/TagbyLoadError.vue",
+    "src/views/commerce/product_update/list/View.vue"
+  ]
+}

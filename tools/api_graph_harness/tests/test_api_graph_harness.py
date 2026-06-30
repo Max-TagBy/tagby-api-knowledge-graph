@@ -11,6 +11,22 @@ import api_graph_harness as harness
 
 
 class ApiGraphHarnessTest(unittest.TestCase):
+    def preserve_graph_config(self):
+        old_config = harness.GraphConfig(
+            root=harness.ROOT,
+            docs_root=harness.DOCS_ROOT,
+            app_root=harness.APP_ROOT,
+            legacy_root=harness.LEGACY_ROOT,
+            backend_root=harness.BACKEND_ROOT,
+            admin_front_root=harness.ADMIN_FRONT_ROOT,
+            tagby_frontend_root=harness.TAGBY_FRONTEND_ROOT,
+            tagby_commerce_root=harness.TAGBY_COMMERCE_ROOT,
+            tagby_async_root=harness.TAGBY_ASYNC_ROOT,
+        )
+        old_admin_cache = harness.ADMIN_ROUTE_AUDIT_CACHE
+        self.addCleanup(lambda: harness.apply_graph_config(old_config))
+        self.addCleanup(lambda: setattr(harness, "ADMIN_ROUTE_AUDIT_CACHE", old_admin_cache))
+
     def test_load_graph_config_resolves_paths_relative_to_config_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -24,6 +40,9 @@ class ApiGraphHarnessTest(unittest.TestCase):
                             "tagby-app-2.0": "../workspace/tagby-app-2.0",
                             "tagby-api-2.0": "../workspace/tagby-api-2.0",
                             "tagby-backend": "../workspace/tagby-backend",
+                            "tagby-frontend": "../workspace/tagby-frontend",
+                            "tagby-commerce-2.0": "../workspace/tagby-commerce-2.0",
+                            "tagby-async-2.0": "../workspace/tagby-async-2.0",
                         },
                     }
                 ),
@@ -37,6 +56,243 @@ class ApiGraphHarnessTest(unittest.TestCase):
             self.assertEqual((root / "../workspace/tagby-app-2.0").resolve(), config.app_root)
             self.assertEqual((root / "../workspace/tagby-api-2.0").resolve(), config.legacy_root)
             self.assertEqual((root / "../workspace/tagby-backend").resolve(), config.backend_root)
+            self.assertEqual((root / "../workspace/tagby-frontend").resolve(), config.tagby_frontend_root)
+            self.assertEqual((root / "../workspace/tagby-commerce-2.0").resolve(), config.tagby_commerce_root)
+            self.assertEqual((root / "../workspace/tagby-async-2.0").resolve(), config.tagby_async_root)
+
+    def test_parse_tagby_frontend_api_usages_handles_current_client_patterns(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "tagby-frontend/apps/main/api/recruit/index.ts"
+            path.parent.mkdir(parents=True)
+            path.write_text(
+                """
+export const load = async () => {
+  const response = await tagbyAPI<any>(`/campaign/v2/public-list/`, {
+    method: "POST",
+  })
+  await fastApi.get("/campaign/filter/biz")
+  await this.api.put(`/crema/account/update`, form)
+  await axios.post(`${process.env.VUE_APP_BACKEND_SERVER}/sns/recruit/log/`, {})
+  await fastApi.post("/campaign/v2/{campaignIdx}/register/biz")
+}
+""",
+                encoding="utf-8",
+            )
+            old_root = harness.ROOT
+            try:
+                harness.ROOT = root
+                usages = harness.parse_tagby_frontend_api_usages(path, harness.strip_js_comments(path.read_text()))
+            finally:
+                harness.ROOT = old_root
+
+        by_path = {usage.path: usage for usage in usages}
+        self.assertEqual("tagby-frontend", by_path["/campaign/v2/public-list/"].repo_name)
+        self.assertEqual("POST", by_path["/campaign/v2/public-list/"].http_method)
+        self.assertEqual("GET", by_path["/campaign/filter/biz"].http_method)
+        self.assertEqual("POST", by_path["/campaign/v2/{campaign_idx}/register/biz"].http_method)
+        self.assertEqual("PUT", by_path["/crema/account/update"].http_method)
+        self.assertEqual("POST", by_path["/sns/recruit/log/"].http_method)
+
+    def test_parse_tagby_commerce_api_usages_uses_commerce_repo_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "tagby-commerce-2.0/src/api/order/index.ts"
+            path.parent.mkdir(parents=True)
+            path.write_text(
+                """
+export const load = async () => {
+  await fastAxios.get(`/commerce/product/detail/shp`)
+  await axios.post(`${process.env.VUE_APP_BACKEND_SERVER}/commerce/auth/code-issue/shp/`, {})
+}
+""",
+                encoding="utf-8",
+            )
+            old_root = harness.ROOT
+            try:
+                harness.ROOT = root
+                usages = harness.parse_tagby_frontend_api_usages(
+                    path,
+                    harness.strip_js_comments(path.read_text()),
+                    repo_name="tagby-commerce-2.0",
+                )
+            finally:
+                harness.ROOT = old_root
+
+        by_path = {usage.path: usage for usage in usages}
+        self.assertEqual("tagby-commerce-2.0", by_path["/commerce/product/detail/shp"].repo_name)
+        self.assertEqual("GET", by_path["/commerce/product/detail/shp"].http_method)
+        self.assertEqual("POST", by_path["/commerce/auth/code-issue/shp/"].http_method)
+
+    def test_build_graph_connects_all_configured_repos_to_api_nodes(self):
+        self.preserve_graph_config()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config = harness.GraphConfig(
+                root=root,
+                docs_root=root / "api-knowledge-graph",
+                app_root=root / "tagby-app-2.0",
+                legacy_root=root / "tagby-api-2.0",
+                backend_root=root / "tagby-backend",
+                admin_front_root=root / "tagby-admin-front",
+                tagby_frontend_root=root / "tagby-frontend",
+                tagby_commerce_root=root / "tagby-commerce-2.0",
+                tagby_async_root=root / "tagby-async-2.0",
+            )
+            harness.apply_graph_config(config)
+            harness.ADMIN_ROUTE_AUDIT_CACHE = {}
+
+            self.write_minimal_repo_fixture(root)
+
+            nodes = harness.build_graph(scope="active")
+            by_key = {node.key: node for node in nodes}
+
+            frontend = by_key["GET /repo-check/frontend"]
+            self.assertEqual({"tagby-frontend"}, {usage.repo_name for usage in frontend.app_usages})
+            self.assertEqual({"tagby-backend"}, {provider.system for provider in harness.all_providers(frontend)})
+            self.assertEqual(["tagby-backend", "tagby-frontend"], harness.repos_for_node(frontend))
+
+            commerce = by_key["POST /repo-check/commerce"]
+            self.assertEqual({"tagby-commerce-2.0"}, {usage.repo_name for usage in commerce.app_usages})
+            self.assertEqual({"tagby-async-2.0"}, {provider.system for provider in harness.all_providers(commerce)})
+            self.assertIn("tagby-async-2.0", harness.render_graph_links(commerce))
+            self.assertIn("tagby-commerce-2.0", harness.render_graph_links(commerce))
+
+            admin = by_key["DELETE /repo-check/admin"]
+            self.assertEqual({"tagby-admin-front"}, {usage.repo_name for usage in admin.app_usages})
+            self.assertEqual({"tagby-backend"}, {provider.system for provider in harness.all_providers(admin)})
+
+            legacy = by_key["GET /repo-check/legacy"]
+            self.assertEqual({"tagby-frontend"}, {usage.repo_name for usage in legacy.app_usages})
+            self.assertEqual({"tagby-api-2.0"}, {provider.system for provider in harness.all_providers(legacy)})
+
+            repo_names = {repo for node in nodes for repo in harness.repos_for_node(node)}
+            self.assertTrue(
+                {
+                    "tagby-admin-front",
+                    "tagby-api-2.0",
+                    "tagby-async-2.0",
+                    "tagby-backend",
+                    "tagby-commerce-2.0",
+                    "tagby-frontend",
+                }.issubset(repo_names)
+            )
+
+    def test_write_compact_nodes_creates_repo_hubs_for_new_repos(self):
+        commerce_usage = harness.AppUsage(
+            path_const="fastAxios-repo-check-commerce",
+            path="/repo-check/commerce",
+            repo_name="tagby-commerce-2.0",
+            http_method="POST",
+            api_class="fastAxios",
+            api_method="createCommerce",
+            usage_status="used",
+        )
+        async_provider = harness.Provider(
+            system="tagby-async-2.0",
+            path="/repo-check/commerce",
+            http_methods=["POST"],
+            file="tagby-async-2.0/src/endpoint/repo_check.py",
+            symbol="create_commerce",
+            confidence="confirmed",
+        )
+        node = harness.ApiNode(
+            path="/repo-check/commerce",
+            http_method="POST",
+            app_usages=[commerce_usage],
+            other_providers=[async_provider],
+            provider_status="tagby-async-2.0-only",
+            migration_status="not-applicable",
+            usage_status="used",
+            confidence="confirmed",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            docs_root = Path(tmp) / "apis"
+
+            written = harness.write_compact_nodes([node], approved_by="test", docs_root=docs_root)
+            content = harness.node_path(node, docs_root).read_text(encoding="utf-8")
+
+            self.assertIn(Path(tmp) / "repos" / "tagby-commerce-2.0.md", written)
+            self.assertIn(Path(tmp) / "repos" / "tagby-async-2.0.md", written)
+            self.assertIn("[[repos/tagby-commerce-2.0|tagby-commerce-2.0]]", content)
+            self.assertIn("[[repos/tagby-async-2.0|tagby-async-2.0]]", content)
+            self.assertIn("### tagby-async-2.0", content)
+            self.assertTrue((Path(tmp) / "repos" / "tagby-commerce-2.0.md").exists())
+            self.assertTrue((Path(tmp) / "repos" / "tagby-async-2.0.md").exists())
+
+    def write_minimal_repo_fixture(self, root: Path) -> None:
+        frontend_api = root / "tagby-frontend/apps/main/api/repo-check.ts"
+        frontend_api.parent.mkdir(parents=True, exist_ok=True)
+        frontend_api.write_text(
+            """
+export const loadFrontend = async () => {
+  await fastApi.get("/repo-check/frontend")
+  await fastApi.get("/repo-check/legacy")
+}
+""",
+            encoding="utf-8",
+        )
+
+        commerce_api = root / "tagby-commerce-2.0/src/api/repo-check.ts"
+        commerce_api.parent.mkdir(parents=True, exist_ok=True)
+        commerce_api.write_text(
+            """
+export const createCommerce = async () => {
+  await fastAxios.post("/repo-check/commerce", {})
+}
+""",
+            encoding="utf-8",
+        )
+
+        admin_api = root / "tagby-admin-front/src/api/repo-check.js"
+        admin_api.parent.mkdir(parents=True, exist_ok=True)
+        admin_api.write_text(
+            """
+export const removeAdmin = () => syncApi.delete('/repo-check/admin')
+""",
+            encoding="utf-8",
+        )
+
+        backend_endpoint = root / "tagby-backend/application/api/src/endpoint/repo_check.py"
+        backend_endpoint.parent.mkdir(parents=True, exist_ok=True)
+        backend_endpoint.write_text(
+            """
+router = TagbyRouter(prefix="/repo-check", tags=["repo-check"])
+
+@router.get("/frontend")
+async def get_frontend():
+    pass
+
+@router.delete("/admin")
+async def delete_admin():
+    pass
+""",
+            encoding="utf-8",
+        )
+
+        async_endpoint = root / "tagby-async-2.0/src/endpoint/repo_check.py"
+        async_endpoint.parent.mkdir(parents=True, exist_ok=True)
+        async_endpoint.write_text(
+            """
+router = TagbyRouter(prefix="/repo-check", tags=["repo-check"])
+
+@router.post("/commerce")
+async def create_commerce():
+    pass
+""",
+            encoding="utf-8",
+        )
+
+        legacy_urls = root / "tagby-api-2.0/tagby_api/config/urls.py"
+        legacy_urls.parent.mkdir(parents=True, exist_ok=True)
+        legacy_urls.write_text(
+            """
+urlpatterns = [
+    path(r"repo-check/legacy/", views.legacy_handler, name="repo-check-legacy"),
+]
+""",
+            encoding="utf-8",
+        )
 
     def test_missing_nodes_are_detected(self):
         node = harness.ApiNode(path="/campaign/mission/detail/inf", http_method="GET")
@@ -186,18 +442,11 @@ old
                 written,
             )
             self.assertIn("## Summary", content)
-            self.assertTrue(content.startswith("---\ntype: api\n"))
-            self.assertIn('path: "/campaign/summary/inf"', content)
-            self.assertIn('state: "active-backend"', content)
-            self.assertIn('domain: "campaign"', content)
-            self.assertIn('cleanup_status: "not-a-cleanup-candidate"', content)
-            self.assertIn('  - "tagby-app-2.0"', content)
-            self.assertIn('  - "tagby-backend"', content)
             self.assertIn("## Graph Links", content)
             self.assertIn("## App Usage", content)
             self.assertIn("## Server Provider", content)
-            self.assertIn("## Side Effect Watch", content)
             self.assertIn("## Related APIs", content)
+            self.assertNotIn("## Side Effect Watch", content)
             self.assertIn("[[repos/tagby-app-2.0|tagby-app-2.0]]", content)
             self.assertIn("[[repos/tagby-backend|tagby-backend]]", content)
             self.assertIn("[[domains/campaign|domain: campaign]]", content)
@@ -209,8 +458,36 @@ old
             self.assertTrue((Path(tmp) / "repos" / "tagby-app-2.0.md").exists())
             self.assertTrue((Path(tmp) / "repos" / "tagby-backend.md").exists())
             self.assertTrue((Path(tmp) / "domains" / "campaign.md").exists())
-            self.assertIn("type: repo", (Path(tmp) / "repos" / "tagby-backend.md").read_text(encoding="utf-8"))
-            self.assertIn("type: domain", (Path(tmp) / "domains" / "campaign.md").read_text(encoding="utf-8"))
+
+    def test_write_compact_nodes_drops_default_todo_human_notes(self):
+        node = harness.ApiNode(
+            path="/campaign/summary/inf",
+            http_method="GET",
+            app_usages=[harness.AppUsage(path_const="homeCampaignInf", path="/campaign/summary/inf")],
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            docs_root = Path(tmp) / "apis"
+            docs_root.mkdir(parents=True)
+            existing_path = harness.node_path(node, docs_root)
+            existing_path.write_text(
+                """# old
+
+## Human Notes
+- Purpose: TODO
+- Policy: TODO
+- Migration decision: TODO
+- Delete decision: TODO
+- History: created by api_graph_harness at 2026-06-29T08:20:33Z
+""",
+                encoding="utf-8",
+            )
+
+            harness.write_compact_nodes([node], approved_by="test", docs_root=docs_root)
+            content = existing_path.read_text(encoding="utf-8")
+
+            self.assertNotIn("## Human Notes", content)
+            self.assertNotIn("Purpose: TODO", content)
+            self.assertNotIn("## Side Effect Watch", content)
 
     def test_required_node_paths_can_use_compact_mode(self):
         node = harness.ApiNode(
@@ -453,6 +730,39 @@ async def register_influencer():
             providers = harness.scan_backend(root)
 
             self.assertIn("/auth/inf/register", providers)
+
+    def test_fastapi_provider_scan_can_label_tagby_async_routes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            endpoint = root / "src/endpoint/commerce"
+            endpoint.mkdir(parents=True)
+            (endpoint / "__init__.py").write_text(
+                """
+from src.endpoint import TagbyRouter
+from .product import router as product_router
+
+router = TagbyRouter(prefix="/commerce", tags=["commerce"])
+router.include_router(product_router)
+""",
+                encoding="utf-8",
+            )
+            (endpoint / "product.py").write_text(
+                """
+from src.endpoint import TagbyRouter
+
+router = TagbyRouter(prefix="/product", tags=["product"])
+
+@router.get("/detail/shp")
+async def get_product_detail_shp():
+    pass
+""",
+                encoding="utf-8",
+            )
+
+            providers = harness.scan_fastapi_provider(root, root / "src/endpoint", "tagby-async-2.0")
+
+            self.assertIn("/commerce/product/detail/shp", providers)
+            self.assertEqual("tagby-async-2.0", providers["/commerce/product/detail/shp"][0].system)
 
     def test_legacy_scan_discovers_django_paths_drf_defaults_and_detail_actions(self):
         with tempfile.TemporaryDirectory() as tmp:

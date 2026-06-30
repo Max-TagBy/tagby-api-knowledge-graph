@@ -1,27 +1,3 @@
----
-type: api
-method: "POST"
-path: "/delivery-destination/{pk}"
-state: "used"
-domain: "delivery-destination"
-provider_status: "app-only"
-migration_status: "missing-provider"
-cleanup_status: "not-a-cleanup-candidate"
-usage_status: "used"
-confidence: "likely"
-repos:
-  - "tagby-app-2.0"
-providers: []
-used_by:
-  - "tagby-app-2.0"
-tags:
-  - "api"
-  - "state/used"
-  - "domain/delivery-destination"
-  - "repo/tagby-app-2-0"
-generated_by: "api_graph_harness"
-generated_at: "2026-06-26T02:53:36Z"
----
 # [API] POST /delivery-destination/{pk}
 
 ## Summary
@@ -37,6 +13,7 @@ generated_at: "2026-06-26T02:53:36Z"
 | Provider status | `app-only` |
 | Migration status | `missing-provider` |
 | Cleanup status | `not-a-cleanup-candidate` |
+| Client removal review | `unknown_entrypoint` |
 | Confidence | `likely` |
 <!-- AUTO:SUMMARY_END -->
 
@@ -95,6 +72,9 @@ generated_at: "2026-06-26T02:53:36Z"
 ### Legacy impact
 - not discovered
 
+### Other provider impact
+- not discovered
+
 ### Migration/alias signal
 - No migration or alias signal discovered.
 <!-- AUTO:CHANGE_IMPACT_END -->
@@ -103,22 +83,3 @@ generated_at: "2026-06-26T02:53:36Z"
 <!-- AUTO:RELATED_APIS_START -->
 - No active API relationship discovered.
 <!-- AUTO:RELATED_APIS_END -->
-
-## Side Effect Watch
-<!-- AUTO:SIDE_EFFECT_WATCH_START -->
-- [ ] Response field or type changed?
-- [ ] App DTO/model parsing affected?
-- [ ] Empty/error/loading state affected?
-- [ ] Screen-specific behavior affected?
-- [ ] Same behavior exists in both `tagby-api-2.0` and `tagby-backend`?
-- [ ] Alias or renamed endpoint needs confirmation?
-- Provider status: `app-only`
-- Confidence: `likely`
-<!-- AUTO:SIDE_EFFECT_WATCH_END -->
-
-## Human Notes
-- Purpose: TODO
-- Policy: TODO
-- Migration decision: TODO
-- Delete decision: TODO
-- History: created by api_graph_harness at 2026-06-25T08:53:35Z

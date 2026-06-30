@@ -2,7 +2,7 @@
 
 ## API Knowledge Graph Gate
 
-Before changing API, route, repository, service, migration, or app screen code related to `tagby-app-2.0`, `tagby-api-2.0`, or `tagby-backend`, run a preflight against the relevant API path:
+Before changing API, route, repository, service, migration, or app/admin screen code related to `tagby-app-2.0`, `tagby-admin-front`, `tagby-frontend`, `tagby-api-2.0`, or `tagby-backend`, run a preflight against the relevant API path:
 
 ```bash
 python3 tools/api_graph_harness/api_graph_harness.py preflight --api /example/path
@@ -29,9 +29,20 @@ For graph expansion, prefer scoped writes:
 - `--scope inventory`: provider inventory reports only
 - `--scope all`: debug scan only; avoid routine graph writes
 
+For `tagby-admin-front` dead-route/API review, regenerate route reachability before refreshing API graph reports:
+
+```bash
+python3 tools/admin_route_audit/admin_route_audit.py report
+python3 tools/api_graph_harness/api_graph_harness.py write --scope active --node-mode compact --approved-by <name>
+```
+
+Use `api-knowledge-graph/reports/active/admin-front-route-api-review.md` to filter `Route status = url_only_candidate_dead`. The stricter section is `APIs Only Seen In Dead Admin Routes`.
+
 Do not edit generated `AUTO` blocks by hand unless fixing the harness. Human notes, policy, migration decisions, and delete decisions must be preserved.
 
 For app screen impact, the harness reads the latest `tagby-app-2.0/docs/route-exposure-audit-*.md` snapshot. If the screen flow changed, update the route exposure audit before trusting or regenerating `UI entrypoints`.
+
+For `tagby-frontend`, the harness scans literal API paths from `apps/**` and `packages/api/src/**` across `fastApi`, `authFastApi`, `fastAsyncAPI`, `syncAPI`, `asyncAPI`, `tagbyAPI`, `axios`, and package service clients. It links API usage to `tagby-frontend`, but route reachability/dead-screen status for that monorepo is not yet classified.
 
 For migration work, read the API node's generated `Migration Map` before editing. `migrated-via-app-wrapper` means the app appears to have moved through a backend-backed repository wrapper. `backend-missing` is only a static-analysis review flag, not permission to delete legacy code.
 

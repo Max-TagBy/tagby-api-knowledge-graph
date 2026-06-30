@@ -1,30 +1,3 @@
----
-type: api
-method: "POST"
-path: "/auth/token_reissue"
-state: "declared-but-unused"
-domain: "auth"
-provider_status: "legacy-only"
-migration_status: "not-started"
-cleanup_status: "cleanup-review"
-usage_status: "declared-only"
-confidence: "confirmed"
-repos:
-  - "tagby-app-2.0"
-  - "tagby-api-2.0"
-providers:
-  - "tagby-api-2.0"
-used_by:
-  - "tagby-app-2.0"
-tags:
-  - "api"
-  - "state/declared-but-unused"
-  - "domain/auth"
-  - "repo/tagby-app-2-0"
-  - "repo/tagby-api-2-0"
-generated_by: "api_graph_harness"
-generated_at: "2026-06-26T02:53:36Z"
----
 # [API] POST /auth/token_reissue
 
 ## Summary
@@ -34,12 +7,13 @@ generated_at: "2026-06-26T02:53:36Z"
 | Name | Auth Token Reissue |
 | Method | `POST` |
 | Path | `/auth/token_reissue` |
-| Current state | `declared-but-unused` |
-| Used by | `tagby-app-2.0` |
+| Current state | `active-legacy` |
+| Used by | `tagby-admin-front, tagby-app-2.0` |
 | Provided by | `tagby-api-2.0` |
 | Provider status | `legacy-only` |
 | Migration status | `not-started` |
-| Cleanup status | `cleanup-review` |
+| Cleanup status | `not-a-cleanup-candidate` |
+| Client removal review | `unknown_entrypoint` |
 | Confidence | `confirmed` |
 <!-- AUTO:SUMMARY_END -->
 
@@ -47,15 +21,17 @@ generated_at: "2026-06-26T02:53:36Z"
 <!-- AUTO:GRAPH_LINKS_START -->
 ### Edges
 - [[domains/auth|domain: auth]]
-- [[repos/tagby-app-2.0|tagby-app-2.0]]
+- [[repos/tagby-admin-front|tagby-admin-front]]
 - [[repos/tagby-api-2.0|tagby-api-2.0]]
+- [[repos/tagby-app-2.0|tagby-app-2.0]]
 
 ### Details
 | Type | Node | Why |
 | --- | --- | --- |
 | `domain` | [[domains/auth|domain: auth]] | Endpoint first path segment |
-| `repo` | [[repos/tagby-app-2.0|tagby-app-2.0]] | API is used or provided by this repo |
+| `repo` | [[repos/tagby-admin-front|tagby-admin-front]] | API is used or provided by this repo |
 | `repo` | [[repos/tagby-api-2.0|tagby-api-2.0]] | API is used or provided by this repo |
+| `repo` | [[repos/tagby-app-2.0|tagby-app-2.0]] | API is used or provided by this repo |
 <!-- AUTO:GRAPH_LINKS_END -->
 
 ## App Usage
@@ -71,6 +47,54 @@ generated_at: "2026-06-26T02:53:36Z"
 - Screen/UI candidate(s):
   - not discovered
 - Usage status: `declared-only`
+
+### tagby-admin-front
+- API client: `POST axios.reIssueAccessToken`
+- API client file: `tagby-admin-front/src/auth/token/checkIsLogin.js`
+- Repository method(s): `reIssueAccessToken`
+- Repository caller(s):
+  - `tagby-admin-front/src/auth/token/checkIsLogin.js#reIssueAccessToken`
+- Business logic caller(s):
+  - not discovered
+- Screen/UI candidate(s):
+  - not discovered
+- Usage status: `used`
+
+### tagby-admin-front
+- API client: `POST axios.refreshTokenIfNeeded`
+- API client file: `tagby-admin-front/src/auth/token/authService.js`
+- Repository method(s): `refreshTokenIfNeeded`
+- Repository caller(s):
+  - `tagby-admin-front/src/auth/token/authService.js#refreshTokenIfNeeded`
+- Business logic caller(s):
+  - not discovered
+- Screen/UI candidate(s):
+  - not discovered
+- Usage status: `used`
+
+### tagby-admin-front
+- API client: `POST axios.refreshTokenIfNeeded`
+- API client file: `tagby-admin-front/src/libs/apiClient.js`
+- Repository method(s): `refreshTokenIfNeeded`
+- Repository caller(s):
+  - `tagby-admin-front/src/libs/apiClient.js#refreshTokenIfNeeded`
+- Business logic caller(s):
+  - not discovered
+- Screen/UI candidate(s):
+  - not discovered
+- Usage status: `used`
+
+### tagby-admin-front
+- API client: `POST axios.refreshAccessToken`
+- API client file: `tagby-admin-front/src/store/auth/index.js`
+- Repository method(s): `refreshAccessToken`
+- Repository caller(s):
+  - `tagby-admin-front/src/store/auth/index.js#refreshAccessToken`
+- Business logic caller(s):
+  - not discovered
+- Screen/UI candidate(s):
+  - not discovered
+- Usage status: `used`
 <!-- AUTO:APP_USAGE_END -->
 
 ## Server Provider
@@ -87,20 +111,26 @@ generated_at: "2026-06-26T02:53:36Z"
 
 ## Change Impact
 <!-- AUTO:CHANGE_IMPACT_START -->
-- Current state: `declared-but-unused`
-- Cleanup candidate: `review`
+- Current state: `active-legacy`
+- Cleanup candidate: `none`
 
 ### App screen impact
 - not discovered
 
 ### App logic impact
-- not discovered
+- `tagby-admin-front/src/auth/token/authService.js#refreshTokenIfNeeded`
+- `tagby-admin-front/src/auth/token/checkIsLogin.js#reIssueAccessToken`
+- `tagby-admin-front/src/libs/apiClient.js#refreshTokenIfNeeded`
+- `tagby-admin-front/src/store/auth/index.js#refreshAccessToken`
 
 ### Backend impact
 - not discovered
 
 ### Legacy impact
 - `tagby-api-2.0/tagby_api/views/auth.py`
+
+### Other provider impact
+- not discovered
 
 ### Migration/alias signal
 - Legacy provider exists; no backend counterpart was matched.
@@ -110,22 +140,3 @@ generated_at: "2026-06-26T02:53:36Z"
 <!-- AUTO:RELATED_APIS_START -->
 - No active API relationship discovered.
 <!-- AUTO:RELATED_APIS_END -->
-
-## Side Effect Watch
-<!-- AUTO:SIDE_EFFECT_WATCH_START -->
-- [ ] Response field or type changed?
-- [ ] App DTO/model parsing affected?
-- [ ] Empty/error/loading state affected?
-- [ ] Screen-specific behavior affected?
-- [ ] Same behavior exists in both `tagby-api-2.0` and `tagby-backend`?
-- [ ] Alias or renamed endpoint needs confirmation?
-- Provider status: `legacy-only`
-- Confidence: `confirmed`
-<!-- AUTO:SIDE_EFFECT_WATCH_END -->
-
-## Human Notes
-- Purpose: TODO
-- Policy: TODO
-- Migration decision: TODO
-- Delete decision: TODO
-- History: created by api_graph_harness at 2026-06-25T08:53:35Z

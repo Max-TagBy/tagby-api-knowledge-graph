@@ -1,30 +1,3 @@
----
-type: api
-method: "GET"
-path: "/posting-confirm/v2/inf/manage"
-state: "declared-but-unused"
-domain: "posting-confirm"
-provider_status: "legacy-only"
-migration_status: "not-started"
-cleanup_status: "cleanup-review"
-usage_status: "declared-only"
-confidence: "confirmed"
-repos:
-  - "tagby-app-2.0"
-  - "tagby-api-2.0"
-providers:
-  - "tagby-api-2.0"
-used_by:
-  - "tagby-app-2.0"
-tags:
-  - "api"
-  - "state/declared-but-unused"
-  - "domain/posting-confirm"
-  - "repo/tagby-app-2-0"
-  - "repo/tagby-api-2-0"
-generated_by: "api_graph_harness"
-generated_at: "2026-06-26T02:53:36Z"
----
 # [API] GET /posting-confirm/v2/inf/manage
 
 ## Summary
@@ -40,6 +13,7 @@ generated_at: "2026-06-26T02:53:36Z"
 | Provider status | `legacy-only` |
 | Migration status | `not-started` |
 | Cleanup status | `cleanup-review` |
+| Client removal review | `unknown_entrypoint` |
 | Confidence | `confirmed` |
 <!-- AUTO:SUMMARY_END -->
 
@@ -47,15 +21,15 @@ generated_at: "2026-06-26T02:53:36Z"
 <!-- AUTO:GRAPH_LINKS_START -->
 ### Edges
 - [[domains/posting-confirm|domain: posting-confirm]]
-- [[repos/tagby-app-2.0|tagby-app-2.0]]
 - [[repos/tagby-api-2.0|tagby-api-2.0]]
+- [[repos/tagby-app-2.0|tagby-app-2.0]]
 
 ### Details
 | Type | Node | Why |
 | --- | --- | --- |
 | `domain` | [[domains/posting-confirm|domain: posting-confirm]] | Endpoint first path segment |
-| `repo` | [[repos/tagby-app-2.0|tagby-app-2.0]] | API is used or provided by this repo |
 | `repo` | [[repos/tagby-api-2.0|tagby-api-2.0]] | API is used or provided by this repo |
+| `repo` | [[repos/tagby-app-2.0|tagby-app-2.0]] | API is used or provided by this repo |
 <!-- AUTO:GRAPH_LINKS_END -->
 
 ## App Usage
@@ -114,6 +88,9 @@ generated_at: "2026-06-26T02:53:36Z"
 ### Legacy impact
 - `tagby-api-2.0/tagby_api/views/campaign/new_campaign_manage.py`
 
+### Other provider impact
+- not discovered
+
 ### Migration/alias signal
 - App flow appears migrated or aliased: `GET /campaign/mission/detail/inf`.
 <!-- AUTO:CHANGE_IMPACT_END -->
@@ -124,22 +101,3 @@ generated_at: "2026-06-26T02:53:36Z"
 | --- | --- | --- |
 | `migration-counterpart` | [[apis/API - GET campaign mission detail inf|GET /campaign/mission/detail/inf]] | `migrated-via-app-wrapper` from static migration scan |
 <!-- AUTO:RELATED_APIS_END -->
-
-## Side Effect Watch
-<!-- AUTO:SIDE_EFFECT_WATCH_START -->
-- [ ] Response field or type changed?
-- [ ] App DTO/model parsing affected?
-- [ ] Empty/error/loading state affected?
-- [ ] Screen-specific behavior affected?
-- [ ] Same behavior exists in both `tagby-api-2.0` and `tagby-backend`?
-- [ ] Alias or renamed endpoint needs confirmation?
-- Provider status: `legacy-only`
-- Confidence: `confirmed`
-<!-- AUTO:SIDE_EFFECT_WATCH_END -->
-
-## Human Notes
-- Purpose: TODO - agent draft needed
-- Policy: TODO - confirm with owner when behavior changes
-- Migration decision: TODO - confirm before moving behavior
-- Delete decision: TODO - never delete from static analysis alone
-- History: created by api_graph_harness at 2026-06-24T08:28:18Z

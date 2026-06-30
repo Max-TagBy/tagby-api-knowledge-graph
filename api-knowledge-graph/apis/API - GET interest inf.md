@@ -1,30 +1,3 @@
----
-type: api
-method: "GET"
-path: "/interest/inf"
-state: "active-backend"
-domain: "interest"
-provider_status: "backend-only"
-migration_status: "migrated"
-cleanup_status: "not-a-cleanup-candidate"
-usage_status: "used"
-confidence: "confirmed"
-repos:
-  - "tagby-app-2.0"
-  - "tagby-backend"
-providers:
-  - "tagby-backend"
-used_by:
-  - "tagby-app-2.0"
-tags:
-  - "api"
-  - "state/active-backend"
-  - "domain/interest"
-  - "repo/tagby-app-2-0"
-  - "repo/tagby-backend"
-generated_by: "api_graph_harness"
-generated_at: "2026-06-26T02:53:36Z"
----
 # [API] GET /interest/inf
 
 ## Summary
@@ -40,6 +13,7 @@ generated_at: "2026-06-26T02:53:36Z"
 | Provider status | `backend-only` |
 | Migration status | `migrated` |
 | Cleanup status | `not-a-cleanup-candidate` |
+| Client removal review | `unknown_entrypoint` |
 | Confidence | `confirmed` |
 <!-- AUTO:SUMMARY_END -->
 
@@ -72,10 +46,10 @@ generated_at: "2026-06-26T02:53:36Z"
   - `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/interest_settings_screen.dart`
   - `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/region_settings_screen.dart`
 - Screen/UI candidate(s):
-  - `tagby-app-2.0/lib/features/launch/sign_up/screen/interest_setup_screen.dart#InterestSetupScreen [route-audit: actual]`
-  - `tagby-app-2.0/lib/features/launch/sign_up/screen/region_setup_screen.dart#RegionSetupScreen [route-audit: actual]`
-  - `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/interest_settings_screen.dart#InterestSettingsScreen [route-audit: actual]`
-  - `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/region_settings_screen.dart#RegionSettingsScreen [route-audit: actual]`
+  - `tagby-app-2.0/lib/features/launch/sign_up/screen/interest_setup_screen.dart#InterestSetupScreen [route-audit: app_live_entrypoint]`
+  - `tagby-app-2.0/lib/features/launch/sign_up/screen/region_setup_screen.dart#RegionSetupScreen [route-audit: app_live_entrypoint]`
+  - `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/interest_settings_screen.dart#InterestSettingsScreen [route-audit: app_live_entrypoint]`
+  - `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/region_settings_screen.dart#RegionSettingsScreen [route-audit: app_live_entrypoint]`
 - Usage status: `used`
 
 ### tagby-app-2.0
@@ -109,10 +83,10 @@ generated_at: "2026-06-26T02:53:36Z"
 - Cleanup candidate: `none`
 
 ### App screen impact
-- `tagby-app-2.0/lib/features/launch/sign_up/screen/interest_setup_screen.dart#InterestSetupScreen [route-audit: actual]`
-- `tagby-app-2.0/lib/features/launch/sign_up/screen/region_setup_screen.dart#RegionSetupScreen [route-audit: actual]`
-- `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/interest_settings_screen.dart#InterestSettingsScreen [route-audit: actual]`
-- `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/region_settings_screen.dart#RegionSettingsScreen [route-audit: actual]`
+- `tagby-app-2.0/lib/features/launch/sign_up/screen/interest_setup_screen.dart#InterestSetupScreen [route-audit: app_live_entrypoint]`
+- `tagby-app-2.0/lib/features/launch/sign_up/screen/region_setup_screen.dart#RegionSetupScreen [route-audit: app_live_entrypoint]`
+- `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/interest_settings_screen.dart#InterestSettingsScreen [route-audit: app_live_entrypoint]`
+- `tagby-app-2.0/lib/features/main_tab/my_page/interest_settings/region_settings_screen.dart#RegionSettingsScreen [route-audit: app_live_entrypoint]`
 
 ### App logic impact
 - `tagby-app-2.0/lib/data/repository/remote/impl/sign_up_repository.dart#getInterestData`
@@ -128,6 +102,9 @@ generated_at: "2026-06-26T02:53:36Z"
 ### Legacy impact
 - not discovered
 
+### Other provider impact
+- not discovered
+
 ### Migration/alias signal
 - Backend provider exists; no exact legacy provider was matched.
 <!-- AUTO:CHANGE_IMPACT_END -->
@@ -136,22 +113,3 @@ generated_at: "2026-06-26T02:53:36Z"
 <!-- AUTO:RELATED_APIS_START -->
 - No active API relationship discovered.
 <!-- AUTO:RELATED_APIS_END -->
-
-## Side Effect Watch
-<!-- AUTO:SIDE_EFFECT_WATCH_START -->
-- [ ] Response field or type changed?
-- [ ] App DTO/model parsing affected?
-- [ ] Empty/error/loading state affected?
-- [ ] Screen-specific behavior affected?
-- [ ] Same behavior exists in both `tagby-api-2.0` and `tagby-backend`?
-- [ ] Alias or renamed endpoint needs confirmation?
-- Provider status: `backend-only`
-- Confidence: `confirmed`
-<!-- AUTO:SIDE_EFFECT_WATCH_END -->
-
-## Human Notes
-- Purpose: TODO
-- Policy: TODO
-- Migration decision: TODO
-- Delete decision: TODO
-- History: created by api_graph_harness at 2026-06-25T08:53:35Z

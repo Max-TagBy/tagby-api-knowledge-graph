@@ -1,30 +1,3 @@
----
-type: api
-method: "POST"
-path: "/influencer/join/finish"
-state: "active-legacy"
-domain: "influencer"
-provider_status: "legacy-only"
-migration_status: "not-started"
-cleanup_status: "not-a-cleanup-candidate"
-usage_status: "used"
-confidence: "confirmed"
-repos:
-  - "tagby-app-2.0"
-  - "tagby-api-2.0"
-providers:
-  - "tagby-api-2.0"
-used_by:
-  - "tagby-app-2.0"
-tags:
-  - "api"
-  - "state/active-legacy"
-  - "domain/influencer"
-  - "repo/tagby-app-2-0"
-  - "repo/tagby-api-2-0"
-generated_by: "api_graph_harness"
-generated_at: "2026-06-26T02:53:36Z"
----
 # [API] POST /influencer/join/finish
 
 ## Summary
@@ -35,11 +8,12 @@ generated_at: "2026-06-26T02:53:36Z"
 | Method | `POST` |
 | Path | `/influencer/join/finish` |
 | Current state | `active-legacy` |
-| Used by | `tagby-app-2.0` |
+| Used by | `tagby-app-2.0, tagby-frontend` |
 | Provided by | `tagby-api-2.0` |
 | Provider status | `legacy-only` |
 | Migration status | `not-started` |
 | Cleanup status | `not-a-cleanup-candidate` |
+| Client removal review | `unknown_entrypoint` |
 | Confidence | `confirmed` |
 <!-- AUTO:SUMMARY_END -->
 
@@ -47,15 +21,17 @@ generated_at: "2026-06-26T02:53:36Z"
 <!-- AUTO:GRAPH_LINKS_START -->
 ### Edges
 - [[domains/influencer|domain: influencer]]
-- [[repos/tagby-app-2.0|tagby-app-2.0]]
 - [[repos/tagby-api-2.0|tagby-api-2.0]]
+- [[repos/tagby-app-2.0|tagby-app-2.0]]
+- [[repos/tagby-frontend|tagby-frontend]]
 
 ### Details
 | Type | Node | Why |
 | --- | --- | --- |
 | `domain` | [[domains/influencer|domain: influencer]] | Endpoint first path segment |
-| `repo` | [[repos/tagby-app-2.0|tagby-app-2.0]] | API is used or provided by this repo |
 | `repo` | [[repos/tagby-api-2.0|tagby-api-2.0]] | API is used or provided by this repo |
+| `repo` | [[repos/tagby-app-2.0|tagby-app-2.0]] | API is used or provided by this repo |
+| `repo` | [[repos/tagby-frontend|tagby-frontend]] | API is used or provided by this repo |
 <!-- AUTO:GRAPH_LINKS_END -->
 
 ## App Usage
@@ -70,6 +46,30 @@ generated_at: "2026-06-26T02:53:36Z"
   - not discovered
 - Screen/UI candidate(s):
   - not discovered
+- Usage status: `used`
+
+### tagby-frontend
+- API client: `POST this.httpClient.logout`
+- API client file: `tagby-frontend/apps/link/apis/auth/influencer.ts`
+- Repository method(s): `logout`
+- Repository caller(s):
+  - `tagby-frontend/apps/link/apis/auth/influencer.ts#logout`
+- Business logic caller(s):
+  - not discovered
+- Screen/UI candidate(s):
+  - `tagby-frontend/apps/link/apis/auth/influencer.ts`
+- Usage status: `used`
+
+### tagby-frontend
+- API client: `POST tagbyAPI.tagbyAPI`
+- API client file: `tagby-frontend/apps/link/apis/auth/signup.ts`
+- Repository method(s): `not discovered`
+- Repository caller(s):
+  - `tagby-frontend/apps/link/apis/auth/signup.ts`
+- Business logic caller(s):
+  - not discovered
+- Screen/UI candidate(s):
+  - `tagby-frontend/apps/link/apis/auth/signup.ts`
 - Usage status: `used`
 <!-- AUTO:APP_USAGE_END -->
 
@@ -91,10 +91,13 @@ generated_at: "2026-06-26T02:53:36Z"
 - Cleanup candidate: `none`
 
 ### App screen impact
-- not discovered
+- `tagby-frontend/apps/link/apis/auth/influencer.ts`
+- `tagby-frontend/apps/link/apis/auth/signup.ts`
 
 ### App logic impact
 - `tagby-app-2.0/lib/data/repository/remote/impl/sign_up_repository.dart#completeSignUp`
+- `tagby-frontend/apps/link/apis/auth/influencer.ts#logout`
+- `tagby-frontend/apps/link/apis/auth/signup.ts`
 
 ### Backend impact
 - not discovered
@@ -102,30 +105,23 @@ generated_at: "2026-06-26T02:53:36Z"
 ### Legacy impact
 - `tagby-api-2.0/tagby_api/views/influencer.py`
 
+### Other provider impact
+- not discovered
+
 ### Migration/alias signal
-- Legacy provider exists; no backend counterpart was matched.
+- App flow appears migrated or aliased: `POST /auth/logout/biz`.
+- App flow appears migrated or aliased: `GET /influencer/logout`.
 <!-- AUTO:CHANGE_IMPACT_END -->
 
 ## Related APIs
 <!-- AUTO:RELATED_APIS_START -->
-- No active API relationship discovered.
+| Relation | API | Why |
+| --- | --- | --- |
+| `migration-counterpart` | [[apis/API - POST auth logout biz|POST /auth/logout/biz]] | `migrated-via-app-wrapper` from static migration scan |
+| `migration-counterpart` | [[apis/API - GET influencer logout|GET /influencer/logout]] | `migrated-via-app-wrapper` from static migration scan |
+| `same-app-flow` | [[apis/API - GET auth logout|GET /auth/logout]] | Same app repository method |
+| `same-app-flow` | [[apis/API - POST auth logout biz|POST /auth/logout/biz]] | Same app repository method |
+| `same-app-flow` | [[apis/API - POST biz business|POST /biz/business]] | Same app repository method |
+| `same-app-flow` | [[apis/API - POST influencer auth sms|POST /influencer/auth/sms]] | Same app repository method |
+| `same-app-flow` | [[apis/API - GET influencer logout|GET /influencer/logout]] | Same app repository method |
 <!-- AUTO:RELATED_APIS_END -->
-
-## Side Effect Watch
-<!-- AUTO:SIDE_EFFECT_WATCH_START -->
-- [ ] Response field or type changed?
-- [ ] App DTO/model parsing affected?
-- [ ] Empty/error/loading state affected?
-- [ ] Screen-specific behavior affected?
-- [ ] Same behavior exists in both `tagby-api-2.0` and `tagby-backend`?
-- [ ] Alias or renamed endpoint needs confirmation?
-- Provider status: `legacy-only`
-- Confidence: `confirmed`
-<!-- AUTO:SIDE_EFFECT_WATCH_END -->
-
-## Human Notes
-- Purpose: TODO
-- Policy: TODO
-- Migration decision: TODO
-- Delete decision: TODO
-- History: created by api_graph_harness at 2026-06-25T08:53:35Z
